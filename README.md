@@ -8,8 +8,8 @@ Everybody says "I knew that!" *after* the answer comes up. Now they've got to pr
 
 | | |
 |---|---|
-| ![The lobby](docs/pictures/lobby.jpg) | ![A question](docs/pictures/question.jpg) |
-| ![The scoreboard](docs/pictures/scores.jpg) | ![The control panel](docs/pictures/control-panel.jpg) |
+| ![The lobby](docs/pictures/screenshot 1.jpg) | ![A question](docs/pictures/screenshot 3.jpg) |
+| ![The scoreboard](docs/pictures/screenshot 4.jpg) | ![The control panel](docs/pictures/screenshot 2.jpg) |
 
 ## What it does
 - **Up to 20 players**, on PS2 or PS3 Buzz! buzzers (wired or wireless), phones, or both.
