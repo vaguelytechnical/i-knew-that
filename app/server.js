@@ -17,6 +17,7 @@ const sounds = require('./sound-and-looks/sounds');
 const themes = require('./sound-and-looks/themes');
 const hostLock = require('./host/pin');
 const results = require('./host/results');
+const updates = require('./host/updates');
 const { PAGES, DATA } = require('./paths');
 const VERSION = (() => { try { return require('../package.json').version; } catch (e) { return ''; } })();
 appliance.onChange = () => broadcast();                  // the Wi-Fi status on the audience display
@@ -201,6 +202,12 @@ wss.on('connection', (ws, req) => {
     // Host actions: from the tablet, or keyboard on the PC running the screen
     if (m.t === 'action' && ws.role === 'host' && m.a === 'buzzTest') return !curtain.open && (m.arg || {}).mode !== 'close' ? notYet(ws) : buzzTest(ws, m.arg || {});
     if (m.t === 'action' && ws.role === 'host' && m.a === 'unit') return appliance.action(m.arg || {}, text => send(ws, { t: 'msg', text }), msg => send(ws, msg), () => broadcast());
+    // A new version of the game (Settings > About)
+    if (m.t === 'action' && ws.role === 'host' && m.a === 'update') {
+      if ((m.arg || {}).do !== 'install') return updates.check();
+      if (!quizOver()) return send(ws, { t: 'msg', text: 'Finish the quiz first, then update.', warn: true });
+      return updates.install();
+    }
     // The curtains: "Start the show" raises them (the opening), "Close the curtains" fades to black and closes them
     if (m.t === 'action' && (ws.role === 'host' || ws.role === 'driver') && (m.a === 'curtainUp' || m.a === 'curtainDown')) {
       const open = m.a === 'curtainUp';
@@ -417,6 +424,15 @@ function resultsAction(ws, arg) {
   if (arg.do === 'delete' || arg.do === 'clear') broadcast();
 }
 
+// No quiz or mini game is being played, so the game can be updated and started again
+const quizOver = () => ['lobby', 'final', 'cover'].includes(game.phase) && !game.claim;
+function restartGame(summary) {
+  if (appliance.ON) return appliance.afterUpdate(summary, console.log);
+  buzzers.shutdown();
+  wss.clients.forEach(c => c.terminate()); wss.close(); server.close();
+  if (server.closeAllConnections) server.closeAllConnections();
+  setTimeout(updates.startAgain, 400);
+}
 function send(ws, obj) { if (ws.readyState === 1) ws.send(JSON.stringify(obj)); }
 function hostCount() { return hostHere() ? 1 : 0; }
 // One update for everyone: the parts that are the same for every screen and phone are worked out once (frame)
@@ -461,6 +477,7 @@ function sendState(ws, frame = {}) {
     s.step = game.step;
     s.buzzTest = testView();
     s.presets = presets.list();
+    s.update = updates.view();
     s.hostControl = { name: control.name, pinSet: hostLock.hasPin(), local: !!ws.local,
       waiting: [...wss.clients].filter(c => c.role === 'waiting' && c.readyState === 1).map(c => ({ device: c.device, name: c.devName })) };
     s.resultsCount = results.list().length;
@@ -603,7 +620,7 @@ function sendPadState(ws, frame = {}) {
   board.forEach((r, i) => { if (r.place === null) r.place = board[i - 1].place; });
   const q = v.question, myTeam = me && v.teams && v.teams[me.team];
   const st = {
-    t: 'padState', v: 2, enabled: game.settings.virtualPads, joined: !!p, name: p ? p.name : null, slot: p ? p.slot : null,
+    t: 'padState', v: 2, version: VERSION, enabled: game.settings.virtualPads, joined: !!p, name: p ? p.name : null, slot: p ? p.slot : null,
     score: p ? (hideGain ? p.score - p.gained : p.score) : null, status, phase: ph, paused: !!game.paused,
     answers: (ph === 'answering' || ph === 'bomb') && game.q ? game.q.answers.length : 4,
     canJoin: !p && game.settings.virtualPads && buzzersLive() && game.canJoin && game.players.length < MAX_PLAYERS,
@@ -649,6 +666,7 @@ function sendPadState(ws, frame = {}) {
 
 server.listen(PORT, async () => {
   soundInfo(); // load the buzzer sound list
+  updates.begin({ ready: quizOver, restart: restartGame, changed: () => broadcast(), stick: appliance.ON });
   console.log(`\n  I KNEW THAT! ${VERSION}`);
   console.log(`  Audience display: http://localhost:${PORT}/screen`);
   console.log(`  Host (tablet)    : type ${HOST_ADDR} into the tablet's browser`);

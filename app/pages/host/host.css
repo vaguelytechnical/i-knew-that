@@ -175,7 +175,7 @@
     #setup .lay > .col, #intro .lay > .col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; }
     #setup .lay > .col > *, #intro .lay > .col > * { -webkit-flex:none; flex:none; }
     #setup .lay > .col > .box:last-child, #intro .lay > .col > .box:last-child { -webkit-flex:1 0 auto; flex:1 0 auto; }
-    #claimBox, #undoBar { -webkit-flex:none; flex:none; }
+    #claimBox, #undoBar, #updBar { -webkit-flex:none; flex:none; }
     #builder .lay > .col:first-child { -webkit-flex:0 0 300px; flex:0 0 300px; max-width:300px; }
     #playersV .lay > .col:first-child { -webkit-flex-grow:2.1; flex-grow:2.1; } #playersV .lay > .col { display:-webkit-flex; display:flex; -webkit-flex-direction:column; flex-direction:column; } #playersV .lay > .col > * { -webkit-flex:none; flex:none; } #plA > .box { -webkit-flex:1 0 auto !important; flex:1 0 auto !important; }
     #results .lay > .col:first-child { -webkit-flex-grow:.8; flex-grow:.8; }
@@ -636,3 +636,9 @@ body.shut.v-mini #main .box > *, body.shut.v-builder #main .box > * { opacity: .
 /* the Wi-Fi has dropped out */
 #linkLost { position:fixed; top:0; right:0; bottom:0; left:0; z-index:90; background:rgba(8,8,14,.93); color:#fff; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:center; justify-content:center; text-align:center; padding:20px; }
 #linkLost > div { max-width:560px; } .ll1 { font-size:34px; font-weight:bold; line-height:1.15; color:#ffd54f; } .ll2 { font-size:22px; font-weight:bold; margin-top:12px; } .ll3 { font-size:17px; margin-top:6px; min-height:1.3em; } .ll4 { font-size:16px; margin-top:22px; color:#c9ccd3; }
+
+  /* a new version of the game */
+  #navNew { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:9px; background:#c62828; color:#fff; font-size:12px; line-height:16px; vertical-align:2px; } #navNew.hidden { display:none; }
+  #updBar { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:0 0 8px; padding:5px 6px 5px 12px; border:1px solid #1f5fb0; border-radius:8px; background:#e8f0fc; font-weight:bold; } #updBar.hidden { display:none; }
+  #updBarText { -webkit-flex:1 1 auto; flex:1 1 auto; } #updBar button { -webkit-flex:none; flex:none; margin-left:6px; min-height:34px; padding:3px 12px; }
+  #updLine { margin-bottom:8px; } #updNotes { white-space:pre-line; max-height:190px; overflow:auto; margin-bottom:10px; padding:8px 10px; border:1px solid #c9b8de; border-radius:6px; background:#fff; line-height:1.4; } #updError { margin-top:8px; }

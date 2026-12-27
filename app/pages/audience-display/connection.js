@@ -6,7 +6,7 @@ function connect() {
   ws.onclose = () => { $('conn').textContent = 'Lost the game server. Reconnecting…'; setTimeout(connect, 1500); };
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
-    if (m.t === 'state') { S = m.s; if (S.timer) { timerEnd = performance.now() + S.timer.remaining; timerTotal = S.timer.total; } render(); }
+    if (m.t === 'state') { if (S && S.version !== m.s.version) return location.reload(); S = m.s; if (S.timer) { timerEnd = performance.now() + S.timer.remaining; timerTotal = S.timer.total; } render(); }
     if (m.t === 'musicRestart') { tryResume(); initMusic(); }
     if (m.t === 'fx') { playFx(m); if (m.kind === 'ping' || m.kind === 'join' || m.kind === 'buzz') pingSeat(m.slot); }
   };

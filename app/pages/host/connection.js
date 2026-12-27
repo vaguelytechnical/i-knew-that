@@ -99,6 +99,8 @@ function connect() {
     }
     if (m.t === 'state') {
       mainWait = 0;
+      if (S && S.version !== m.s.version) return updReload(m.s.version);
+      var fresh = !S;
       if (!S || gateOn) hideGate();
       S = m.s;
       S.customQuizzes = CUSTOM;
@@ -116,6 +118,7 @@ function connect() {
       if (S.buzzTest) T = S.buzzTest;
       render();
       renderTest();
+      if (fresh) updDone();
     }
     if (m.t === 'msg') {
       toast(m.text, m.warn);
@@ -151,6 +154,10 @@ function link(ok) {
   linkOk = ok;
   lostAt = Date.now();
   show('linkLost', !ok && everOn);
+  var upd = !ok && S && S.update && S.update.state === 'restarting';
+  document.querySelector('#linkLost .ll1').textContent = upd ? 'Updating the game' : 'Wi-Fi connection lost';
+  document.querySelector('#linkLost .ll2').textContent = upd ? 'The new version is starting...' : 'Hang on, reconnecting...';
+  show('linkHelp', !upd);
   if (ok && everOn) toast('Connected again.');else {
     toggleMore(false);
     togglePresetMenu(false);

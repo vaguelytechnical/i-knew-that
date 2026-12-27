@@ -18,6 +18,7 @@ Everybody says "I knew that!" *after* the answer comes up. Now they've got to pr
 - **A control panel for the host**, on any tablet, phone or PC. Excellent flexibility for hosting quizzes big or small.
 - **Questions from OpenTDB & The Trivia API**, or your own quizzes with pictures, sound and video, made in the built-in quiz builder.
 - **The whole show:** curtains, spotlights, music, a game show announcer, scoreboards, tie-breakers and a podium.
+- **Easy updates:** it tells you when there's a new version, and one button installs it.
 - **Teams, player presets, themes** (there's a Christmas one) and a history of who won.
 
 ## What you need

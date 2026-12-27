@@ -515,13 +515,14 @@ html.nocursor, html.nocursor * { cursor:none !important; }
   border-style:solid; border-width:0; border-image:var(--box) var(--sl-step) fill / var(--bw-step) / var(--bo-step) stretch;
 }
 .step .block > * { flex:none; }
+.step .block::after { content:''; flex:none; height:1.6vh; }   /* always a gap under the score */
 .step .place { font-family:var(--display); font-weight:600; font-size:7vh; line-height:1; color:var(--lav); }
 .step .nm { font-family:var(--display); font-weight:600; font-size:4.2vh; margin-top:1vh; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 1vw; }
 .step .sc { font-size:3vh; color:var(--lav); }
 .step.p1 .block { height:32vh; --box:var(--g-step-gold); color:#3a2a00; }
 .step.p1 .place, .step.p1 .sc { color:#5a4000; }
-.step.p2 .block { height:24vh; }
-.step.p3 .block { height:19vh; }
+.step.p2 .block { min-height:26vh; }
+.step.p3 .block { min-height:21.5vh; }
 .step .dome { margin-bottom:1vh; }
 .step.p1 .dome { --d:15vh; }
 #rest, #miniRest { display:flex; gap:1vw; flex-wrap:wrap; justify-content:center; margin-top:2.5vh; }
@@ -549,7 +550,7 @@ html.nocursor, html.nocursor * { cursor:none !important; }
 #miniStand .step.p1 .block { height:35vh; } #miniStand .step.p2 .block { height:28vh; } #miniStand .step.p3 .block { height:25vh; }
 #rest .pill { font-size:2.6vh; color:#fff; }
 /* lots of players: a lower podium, and the rest in smaller pills */
-#final.many .step.p1 .block { height:28vh; } #final.many .step.p2 .block { height:21vh; } #final.many .step.p3 .block { height:18vh; }
+#final.many .step.p1 .block { height:28vh; } #final.many .step.p2 .block { min-height:23vh; } #final.many .step.p3 .block { min-height:19.5vh; }
 #mini.many #miniStand .step.p1 .block { height:31vh; } #mini.many #miniStand .step.p2 .block { height:25.5vh; } #mini.many #miniStand .step.p3 .block { height:23vh; }
 :is(#final, #mini).many .step .dome { --d:10vh; } :is(#final, #mini).many .step.p1 .dome { --d:12vh; }
 :is(#final, #mini).many .step .place { font-size:6vh; }

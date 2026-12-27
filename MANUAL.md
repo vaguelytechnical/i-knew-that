@@ -286,8 +286,14 @@ Quizzes made in the builder are `.json` files in the `quizzes` folder, and you c
 - **Pictures and clips:** add `"picture": "media/photo.jpg"` or `"video": "media/clip.mp4"` (sound files work too) to a question. The path is inside the `quizzes` folder.
 - **Credits:** a quiz made from someone else's questions or pictures should say who, with `"credit"` and `"creditUrl"`. The game then shows "Questions from ..." on the lobby, the start screen and during the quiz, adds it to the small print on the lobby, and puts a small "©" mark on each picture. Only publish or share quizzes you're allowed to: most quiz websites allow home use only.
 
-## Moving up from an older version
-Extract the new version over your game folder and start it. The first time it starts, it moves your files to their new places by itself: `custom-quizzes` becomes `quizzes`, `graphics` becomes `themes`, and the sounds move into `music`, `effects` and `buzzers` (`lobby_bgm` becomes `music/lobby`, `quiz_bgm` becomes `music/quiz`, `ptb_bgm` becomes `music/bomb`). The old program folders (`src`, `public`, `questions`), old copies of program files that have moved into folders inside `app`, and the saved online questions are removed. Nothing of yours is deleted.
+## New versions
+When the PC is on the internet, the game asks GitHub which version is the newest (as it starts, then twice a day). It only asks for the number and what's new: nothing about you or your quizzes is sent. If there's a newer one, the host panel says so.
+- **Settings > About > New versions** shows what's new, and **Update to version ...** installs it. Nothing is ever installed without that button. It's off while a quiz is being played.
+- It takes a minute or two on most connections. The game starts again by itself in the same window, and players join again. Click the audience display once for full screen and sound.
+- **Your own things are kept:** your quizzes, sounds, themes, player presets, settings and results. If you've changed or deleted one of the quizzes, sounds or pictures that came with the game, it stays the way you left it.
+- If the new version can't start, the old one is put back.
+- **By hand:** download the new version, extract it over your game folder and start it. (This replaces any files that came with the game, even ones you've changed.)
+- On the quiz stick it works the same way if the PC has a network cable to the internet. Without one, use **Settings > This unit > Install a zip file**.
 
 ## Troubleshooting
 - **"No buzzers detected":** unplug the dongle and plug it back in. The game re-checks every 3 seconds. Wireless sets need pairing first: plug in the dongle and hold each handset's switch up until its blue light comes on.
@@ -315,3 +321,5 @@ Everything is in `app`, a folder for each part:
 - The host panel (`app/pages/host`) is plain old JavaScript (ES5) with flexbox CSS, so it runs on old tablets. Keep it that way: no arrow functions, `let`/`const`, template strings, `fetch`, `Promise`, `Map`/`Set`, CSS grid or CSS variables. Write `-webkit-` prefixes for flexbox and transforms next to the plain ones. The few newer helpers it does use (`find`, `includes`, `closest`...) are added by `old-browsers.js` for old browsers.
 - The audience display (`app/pages/audience-display`) and the phone controller (`app/pages/phone`) are made for newer browsers.
 - In the host panel and the audience display, each script only sets things up; `start.js` (loaded last) starts the page once every script has loaded. A script that needs to do something when the page opens (listen for a button, start a timer) puts it in its own `start...()` function at the bottom, and `start.js` calls it.
+
+**Publishing a new version** (for whoever looks after the GitHub page): put the new number in `package.json` and `package-lock.json`, run `node app/host/updates.js list` (it makes `app/shipped.json`, the list of files that came with the game), commit and push, then publish a release whose tag is `v` and the same number, such as `v1.1.0`. The release's description is what people see under "New versions". To make the game look somewhere else for updates, change `REPO` at the top of `app/host/updates.js`.

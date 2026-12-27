@@ -1,3 +1,10 @@
+// After an update that needs new parts: fetch them first (see app/host/updates.js)
+const needs = require('path').join(__dirname, 'data', 'needs-install');
+if (require('fs').existsSync(needs)) {
+  console.log('  Fetching the new parts this version needs, one moment...');
+  const r = require('child_process').spawnSync('npm install', { cwd: __dirname, stdio: 'inherit', shell: true });
+  if (r.status === 0) require('fs').rmSync(needs, { force: true });
+}
 // Starts I Knew That! The program is in the app folder: this file is only here so "node server.js" keeps working.
 // If the node_modules folder (the parts the game is built from) is missing, the game can't start, so instead
 // the audience display and host panel get a page that says so, rather than "This site can't be reached".

@@ -16,5 +16,5 @@ exit /b
 echo Installing what the game needs, one moment...
 call npm install
 :run
-node server.js
-pause
+rem (one line, so that an update can replace this file while the game is running)
+node server.js & pause & exit /b

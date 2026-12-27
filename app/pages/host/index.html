@@ -15,7 +15,7 @@
 <div class="top"><div class="wrap">
   <span class="title"><img src="/host/logo.png" alt="I Knew That!" width="540" height="240"></span>
   <div id="nav" aria-label="Areas of the host panel">
-    <button data-v="quiz">Quiz</button><button data-v="players">Players<span id="navCount"></span></button><button data-v="mini">Mini games</button><button data-v="builder">Builder</button><button data-v="results">Results</button><button data-v="settings">Settings</button>
+    <button data-v="quiz">Quiz</button><button data-v="players">Players<span id="navCount"></span></button><button data-v="mini">Mini games</button><button data-v="builder">Builder</button><button data-v="results">Results</button><button data-v="settings">Settings<span id="navNew" class="hidden">New</span></button>
   </div>
   <button id="curtainBtn" onclick="act('curtainUp')" title="Raise the curtains on the audience display: the opening, then the lobby">Start the show</button>
   <button id="soundWarn" onclick="goSettings('sound')">Sound blocked</button>
@@ -24,6 +24,7 @@
 
 <div class="wrap" id="main">
   <div id="claimBox" class="hidden"></div>
+  <div id="updBar" class="hidden"><span id="updBarText"></span><button onclick="goSettings('about')">See what's new</button><button onclick="updDismiss()">Not now</button></div>
   <div id="undoBar" class="hidden"><span id="undoText"></span><button onclick="act('undoRemove')">Undo</button></div>
   <div id="tabs" class="hidden"></div>
 
@@ -372,6 +373,15 @@
         </div>
         </div>
         <div class="sec" id="sec-about">
+          <div class="box pane pane-players">
+          <h2>New versions</h2>
+          <div id="updLine"></div>
+          <div id="updNotes" class="hidden"></div>
+          <button class="go hidden" id="updNow" onclick="updInstall()" style="width:100%">Update</button>
+          <div class="note hidden" id="updKeep">Your quizzes, sounds, themes, player presets and settings are kept. The game starts again, so do it before people join. Then click the audience display once for full screen and sound.</div>
+          <div class="warn hidden" id="updError"></div>
+          <button class="hidden" id="updCheck" onclick="act('update',{do:'check'})" style="width:100%">Check for a new version</button>
+        </div>
           <div class="box pane pane-questions">
           <h2>About I Knew That! <span id="aboutVersion" class="note" style="font-weight:normal"></span></h2>
           <div id="aboutBy"><img src="/host/studio.png" alt="Vaguely Technical" width="384" height="200"><div><b>I Knew That!&trade;</b> The Big Buzzer Quiz<br>&copy; 2026 Vaguely Technical</div></div>
@@ -466,7 +476,7 @@
 <div id="toast"></div>
 
 <!-- the Wi-Fi has dropped out: everything goes dark, and nothing can be pressed, until it's back -->
-<div id="linkLost" class="hidden" role="alert"><div><div class="ll1">Wi-Fi connection lost</div><div class="ll2">Hang on, reconnecting...</div><div class="ll3" id="linkSecs"></div><div class="ll4">The game is still running. Nothing you press now will count, so there's no need to keep tapping. If it doesn't come back, check this device is still on the quiz Wi-Fi.</div></div></div>
+<div id="linkLost" class="hidden" role="alert"><div><div class="ll1">Wi-Fi connection lost</div><div class="ll2">Hang on, reconnecting...</div><div class="ll3" id="linkSecs"></div><div class="ll4" id="linkHelp">The game is still running. Nothing you press now will count, so there's no need to keep tapping. If it doesn't come back, check this device is still on the quiz Wi-Fi.</div></div></div>
 
 <script src="/host/builder.js"></script>
 <script src="/host/basics.js"></script>
@@ -480,6 +490,7 @@
 <script src="/host/players.js"></script>
 <script src="/host/settings.js"></script>
 <script src="/host/this-unit.js"></script>
+<script src="/host/updates.js"></script>
 <script src="/host/page.js"></script>
 <script src="/host/set-up.js"></script>
 <script src="/host/questions.js"></script>

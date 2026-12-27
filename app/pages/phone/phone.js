@@ -26,6 +26,7 @@ function connect() {
     const m = JSON.parse(e.data);
     if (m.t === 'beat') { beat = m.b; return; }
     if (m.t === 'padState') {
+      if (S && S.version !== m.version) return location.reload();     // the game has been updated
       S = m;
       if (S.timer) { clockEnd = performance.now() + S.timer.remaining; clockTotal = S.timer.total || 1; }
       if (S.bomb && S.bomb.fuse) { fuseEnd = performance.now() + S.bomb.fuse.left; fuseTotal = S.bomb.fuse.total || 1; }
