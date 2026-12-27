@@ -6,6 +6,8 @@
 
 Everybody says "I knew that!" *after* the answer comes up. Now they've got to prove it.
 
+**▶ [Watch it in action on YouTube](https://www.youtube.com/watch?v=WXTbD9EBihM)** (2 minutes, with real buzzers)
+
 | | |
 |---|---|
 | ![The lobby](docs/pictures/1.png) | ![A question](docs/pictures/3.png) |
