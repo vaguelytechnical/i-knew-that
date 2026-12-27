@@ -45,6 +45,11 @@ Of course, as the project grows, I'll be looking into slowly making everything h
 
 Everybody whose work is in the game is thanked in **[CREDITS.md](CREDITS.md)**.
 
+## Want to help?
+I'd love some. You don't have to be a developer: I'm after people who know JavaScript, someone with a good game show voice to replace the AI announcer, anyone with quiz buzzers from other consoles, and people who like writing questions. Or just try it and tell me what breaks.
+
+**[How to help](CONTRIBUTING.md)** says where to start.
+
 ## What you can do with it
 Play it, change it and share it for free, as long as it's **not for making money**. That's the [PolyForm Noncommercial licence](LICENSE.md).
 
