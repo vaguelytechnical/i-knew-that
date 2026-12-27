@@ -1,0 +1,23 @@
+#!/sbin/openrc-run
+# I Knew That! stick: make the firmware in the modloop available to the kernel, so Wi-Fi
+# adapters and other USB devices that need it (Realtek ones, for example) can start.
+# Alpine's modloop service only links the firmware when /lib/firmware is empty, and wireless-regdb
+# already puts regulatory.db there, so without this the dongles get no firmware.
+description="Firmware for USB dongles"
+
+depend() {
+	need modloop
+	before udev-trigger hwdrivers
+	keyword -containers
+}
+
+start() {
+	ebegin "Linking firmware for dongles"
+	mkdir -p /lib/firmware
+	for f in /lib/modules/firmware/*; do
+		[ -e "$f" ] || continue
+		n=/lib/firmware/${f##*/}
+		[ -e "$n" ] || [ -L "$n" ] || ln -s "$f" "$n"
+	done
+	eend 0
+}

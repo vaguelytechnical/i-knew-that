@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I Knew That! - Host</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- The host panel. Each part has its own script in this folder (they run in this order); see the top of each file. -->
+<link rel="stylesheet" href="/host/host.css">
+<script src="/host/old-browsers.js"></script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <span class="title"><img src="/host/logo.png" alt="I Knew That!" width="540" height="240"></span>
+  <div id="nav" aria-label="Areas of the host panel">
+    <button data-v="quiz">Quiz</button><button data-v="players">Players<span id="navCount"></span></button><button data-v="mini">Mini games</button><button data-v="builder">Builder</button><button data-v="results">Results</button><button data-v="settings">Settings</button>
+  </div>
+  <button id="curtainBtn" onclick="act('curtainUp')" title="Raise the curtains on the audience display: the opening, then the lobby">Start the show</button>
+  <button id="soundWarn" onclick="goSettings('sound')">Sound blocked</button>
+  <span id="conn" class="bad">Connecting...</span>
+</div></div>
+
+<div class="wrap" id="main">
+  <div id="claimBox" class="hidden"></div>
+  <div id="undoBar" class="hidden"><span id="undoText"></span><button onclick="act('undoRemove')">Undo</button></div>
+  <div id="tabs" class="hidden"></div>
+
+  <!-- ===== Quiz: set up, between quizzes ===== -->
+  <div id="setup" class="stage tabbed hidden">
+    <div class="lay">
+      <div class="col" id="sA">
+        <div class="box pane pane-questions">
+          <h2>Questions</h2>
+          <div class="grid c2" id="sources">
+            <button class="choice" id="srcOnline" onclick="set({source:'online'})">Online quiz<small id="srcOnlineSub">New questions every game</small></button>
+            <button class="choice" id="srcCustom" onclick="set({source:'custom'})">Custom quiz<small id="srcCustomSub">Your own quizzes</small></button>
+          </div>
+
+          <div id="onlinePanel" style="margin-top:10px">
+            <div class="field"><label>Difficulty</label><div class="grid c4" id="levels"></div></div>
+            <div class="field"><label>Category</label><div class="grid c3" id="cats"></div></div>
+            <div class="field inline"><label for="count">How many questions</label><select id="count" onchange="set({count:+this.value})"></select></div>
+            <div class="field src" id="onlineStatus"></div>
+          </div>
+
+          <div id="customPanel" style="margin-top:10px">
+            <div class="field"><label for="customSearch">Choose a quiz</label>
+              <div class="qfind"><select id="customCat" aria-label="Category" onchange="pickCat(this.value)"></select>
+                <input id="customSearch" type="search" placeholder="Search" autocomplete="off" oninput="drawCustoms()" onkeydown="if(keyOf(event)==='Escape'){this.value='';drawCustoms()}"></div>
+              <div id="customs"></div>
+              <button onclick="goTo('builder')" style="width:100%">Make or change quizzes</button>
+            </div>
+            <div class="field inline"><label for="ccount">How many questions</label><select id="ccount" onchange="set({customCount:+this.value})"></select></div>
+            <div class="note" id="customCredit"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col" id="sB">
+        <div class="box pane pane-howto" id="sHow">
+          <h2>Game mode</h2>
+          <div class="field"><div class="grid c1" id="modes"></div></div>
+          <div class="field grid c2" id="timeRow">
+            <div><label for="secs" id="secsLabel">Time to answer</label><select id="secs" onchange="set({seconds:+this.value})"></select></div>
+            <div id="ansRow"><label for="ansSecs">Answer after buzzing</label><select id="ansSecs" onchange="set({answerSeconds:+this.value})"></select></div>
+          </div>
+          <div class="field inline" id="bombRow"><label for="bombs">Bombs per game</label><select id="bombs" onchange="set({bombs:+this.value})"></select></div>
+          <div class="note" id="cdNote"></div>
+          <div class="field inline" id="boardRow"><label for="scoresEvery">Scoreboard</label>
+            <select id="scoresEvery" onchange="set({scoresEvery:+this.value})">
+              <option value="0">Only at the end</option><option value="2">After every 2 questions</option><option value="3">After every 3 questions</option>
+              <option value="5">After every 5 questions</option><option value="10">After every 10 questions</option>
+            </select></div>
+          <div class="field opt"><label title="If first place is level at the end, the tied players play sudden-death questions">Tie-breaker for first place</label>
+            <div class="seg"><button id="tbOn" onclick="set({tiebreak:true})">On</button><button id="tbOff" onclick="set({tiebreak:false})">Off</button></div></div>
+          <div class="note" id="optNote"></div>
+        </div>
+      </div>
+      <div class="col" id="sC">
+        <div class="box pane pane-players" id="sWho">
+          <div class="phead"><h2 id="pHeadTitle">Players</h2><button class="small" onclick="goTo('players')">Sounds and scores</button></div>
+          <div class="note" id="pHint" style="margin:0 0 6px"></div>
+          <div class="tchips" id="setupTeams"></div>
+          <div class="plist intro" id="setupPlayers"></div>
+          <div class="note" id="buzzInfo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quiz start screen ===== -->
+  <div id="intro" class="stage tabbed hidden">
+    <div class="lay">
+      <div class="col" id="iA">
+        <div class="box pane pane-questions">
+          <h2 id="iTitle"></h2>
+          <table class="facts"><tbody id="iList"></tbody></table>
+        </div>
+        <div id="iNote"></div>
+        <div class="box pane pane-howto">
+          <h3>Read this out</h3>
+          <div id="iRules" style="font-size:16px"></div>
+          <div class="row" style="margin-top:10px"><button id="iRulesBtn" onclick="toggleRules()">Show the rules full screen</button><button id="iPracticeBtn" onclick="act('practice')">Practice question (no points)</button></div>
+          <div class="note">The rules fill the audience display, big and clear, until you start a question. A practice question shows everyone which button is which; nobody scores.</div>
+        </div>
+      </div>
+      <div class="col" id="iB">
+        <div class="box pane pane-players">
+          <h2>Players (<span id="iCount">0</span>)</h2>
+          <div class="note" style="margin:0 0 6px">Late arrivals press their <b style="color:#c62828">red buzzer</b> now to join. New players get an orange name box: type their name.</div>
+          <div class="tchips" id="introTeams"></div>
+          <div class="plist intro" id="introPlayers"></div>
+        </div>
+      </div>
+      <div class="col" id="iC">
+        <div class="box" id="firstQ"><h2 id="firstHead">Question 1 (only you can see this)</h2><div id="firstBody"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quiz: questions ===== -->
+  <div id="play" class="stage hidden">
+    <div class="lay">
+      <div class="col" id="cA">
+        <div class="box pane pane-questions hidden" id="pAlt"><h2 id="altHead"></h2><div id="altBody"></div></div>
+        <div class="box pane pane-questions" id="pQ">
+          <div class="qmeta"><b id="qnum"></b><span id="qcat"></span></div>
+          <div class="qtext" id="qtext"></div>
+          <div id="qmedia"></div>
+          <div id="answers"></div>
+          <div id="fact"></div>
+        </div>
+      </div>
+      <div class="col" id="cB">
+        <div id="pClock">
+          <div id="clock"><div class="lbl" id="cLbl"></div><div class="num" id="cNum"></div><div class="bar"><i id="cBar"></i></div><div class="sub" id="cSub"></div></div>
+        </div>
+        <div class="box pane pane-buzz" id="pWho"><h2 id="whoHead">Who buzzed</h2><div id="whoBody"></div></div>
+        <div class="box" id="pUp"><h2 id="upHead">Up next</h2><div id="upBody"></div></div>
+        <div class="box" id="pLog"><h2 onclick="foldLog()">What's happened</h2><ul id="log"></ul></div>
+      </div>
+      <div class="col" id="cC">
+        <div class="box pane pane-players" id="pPlayers"><div class="phead"><h2 id="ppHead">Scores</h2><button class="small" onclick="goTo('players')">Change</button></div><div class="tchips" id="playTeams"></div><div class="plist play" id="playPlayers"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Players: names, sounds, scores, and who's in ===== -->
+  <div id="playersV" class="stage hidden">
+    <div class="lay">
+      <div class="col" id="plA">
+        <div class="box pane pane-players">
+          <h2 id="plHead">Playing now</h2>
+          <div class="tchips" id="plTeams"></div>
+          <div class="plist full" id="fullPlayers"></div>
+        </div>
+      </div>
+      <div class="col" id="plB">
+        <div class="box pane pane-players">
+          <h2>Add and remove</h2>
+          <div class="grid c2" id="plTools">
+            <button id="presetBtn" onclick="togglePresetMenu()" title="Load a saved set of players with names and buzzer sounds">Presets</button>
+            <button id="testBtn" onclick="act('buzzTest',{mode:'open'})" title="Light up the handsets and check every button works">Test buzzers</button>
+            <button id="resetScoresBtn" onclick="act('resetScores')">Reset scores</button>
+            <button id="removeAllBtn" class="red" onclick="act('removeAll')">Remove all</button>
+          </div>
+          <div class="note" id="plNote"></div>
+        </div>
+        <div class="box pane pane-buzz" id="awayBox">
+          <h2>Buzzers unplugged</h2>
+          <div id="awayList"></div>
+        </div>
+        <div class="box pane pane-questions" id="teamBox">
+          <h2>Teams</h2>
+          <div class="seg" role="group" aria-label="Play as" style="margin-bottom:6px"><button id="asSolo" onclick="act('teams',{on:false})">Individuals</button><button id="asTeams" onclick="act('teams',{on:true})">Teams</button></div>
+          <div id="teamSetup" class="hidden">
+            <div class="opt"><label>Number of teams</label>
+              <div class="seg" id="teamCount"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button></div>
+              <button class="small" onclick="act('shuffleTeams')">Shuffle teams</button></div>
+            <div class="tn" id="teamNames"></div>
+          </div>
+          <div class="note" id="teamNote"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Quiz builder ===== -->
+  <div id="builder" class="stage hidden">
+    <div class="lay">
+      <div class="col">
+        <div class="box">
+          <h2>Your quizzes</h2>
+          <div class="qfind"><select id="bCat" aria-label="Category" onchange="Builder.refresh()"></select>
+            <input id="bSearch" type="search" placeholder="Search" autocomplete="off" oninput="Builder.refresh()" onkeydown="if(keyOf(event)==='Escape'){this.value='';Builder.refresh()}"></div>
+          <div id="bList"></div>
+          <button class="go" style="width:100%;margin-top:4px" onclick="Builder.newQuiz()">New quiz</button>
+        </div>
+      </div>
+      <div class="col">
+        <div class="box" id="bEmpty">
+          <h2>Make your own quiz</h2>
+          <div>Pick a quiz on the left to change it, or press <b>New quiz</b>. You can add regular questions, picture questions, and video or sound questions. Everything saves by itself.</div>
+        </div>
+        <div id="bEditor" class="hidden">
+          <div class="box">
+            <button id="bBack" class="small" onclick="Builder.back()">All your quizzes</button>
+            <div class="bhead"><h2 style="margin:0">Quiz details</h2><span><span id="bSave" class="bsave"></span><button id="bUndo" class="hidden" onclick="Builder.undoDelete()">Undo delete</button></span></div>
+            <div class="field"><label for="bTitle">Quiz name</label><input id="bTitle" maxlength="80" placeholder="e.g. Family Christmas Quiz"></div>
+            <div class="field"><label for="bDesc">Note (optional, only you see it)</label><input id="bDesc" maxlength="300"></div>
+            <div class="field row stackp"><div><label for="bCredit">Credit (optional: who wrote the questions, shown with the quiz)</label><input id="bCredit" maxlength="80" placeholder="e.g. the website or person"></div><div><label for="bCreditUrl">Credit link (the page they came from)</label><input id="bCreditUrl" maxlength="200" placeholder="https://"></div></div>
+            <div class="field row stackp"><label class="chk"><input type="checkbox" id="bShufQ">Mix up the question order</label><label class="chk"><input type="checkbox" id="bShufA">Mix up the answer order</label></div>
+            <div class="note" id="bCount"></div>
+          </div>
+          <div id="bQs"></div>
+          <div class="box" style="margin-top:12px">
+            <h2>Add a question</h2>
+            <div class="grid c3" id="bAdd">
+              <button class="choice" onclick="Builder.add('regular')">Regular<small>Words only</small></button>
+              <button class="choice" onclick="Builder.add('picture')">Picture<small>Shows a photo on the audience display</small></button>
+              <button class="choice" onclick="Builder.add('video')">Video or sound<small>Plays a clip on the audience display</small></button>
+            </div>
+          </div>
+          <div class="box" style="margin-top:12px"><button class="red" onclick="Builder.deleteQuiz()">Delete this quiz</button><span class="note" style="margin-left:10px">It moves to the quizzes/deleted folder on the PC, so you can get it back.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Mini games (no quiz points) ===== -->
+  <div id="minigame" class="stage hidden">
+    <div class="lay">
+      <div class="col">
+        <div class="box pane pane-howto" id="mgPlay"><h2 id="mgTitle"></h2>
+          <div id="mgClock"><div class="n" id="mgNum"></div><div class="s" id="mgSub"></div></div>
+          <div id="mgSeq"></div>
+          <table class="mgt"><tbody id="mgTable"></tbody></table></div>
+        <div class="box pane pane-howto" id="mgPick"><h2 id="mgPickHead">Mini games</h2>
+          <div class="note" id="mgPickNote" style="margin:0 0 8px">Just for fun between quizzes: no quiz points. Players join by pressing red, like in a quiz.</div>
+          <div class="grid c2" id="mgList"></div></div>
+      </div>
+      <div class="col"><div class="box pane pane-howto"><h2>How it works</h2><div id="mgHow"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ===== Results ===== -->
+  <div id="results" class="stage hidden">
+    <div class="lay">
+      <div class="col" id="rA">
+        <div class="box pane pane-results" id="resNight"></div>
+        <div class="box pane pane-results" id="resHall"></div>
+        <div class="box pane pane-results" id="resTools">
+          <h2>All results</h2>
+          <a class="btn" id="resCsv" href="/api/results.csv" download="i-knew-that-results.csv">Download as a spreadsheet</a>
+          <button id="resClear" class="red" onclick="clearResults()">Clear all results</button>
+          <div class="note">Every quiz is saved when it ends (the last 500), in data/results.json in the game folder.</div>
+        </div>
+      </div>
+      <div class="col" id="rB"><div class="box pane pane-results"><h2>Past quizzes</h2><div id="resList"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ===== Settings: a list of sections, one showing at a time ===== -->
+  <div id="settings" class="stage hidden">
+    <div class="lay">
+      <div class="col" id="setNav">
+        <button data-sec="quiz">Quiz and scores</button><button data-sec="buzz">Buzzers and phones</button><button data-sec="sound">Sound and announcer</button><button data-sec="screen">Audience display</button><button data-sec="host">Host control</button><button data-sec="unit" id="secUnit">This unit</button><button data-sec="about">About</button>
+      </div>
+      <div class="col" id="setBody">
+        <div class="sec" id="sec-quiz">
+          <div class="box pane pane-players">
+          <h2>Scores</h2><div class="set "><div class="opt" data-opt="freshScores"><label>Reset scores for each new quiz</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">On: every quiz starts from 0. Off: scores carry on until you press Reset scores.</div></div><div class="set "><div class="opt" data-opt="nightTotal"><label>Keep a total for the night</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">Adds up everyone's points from every quiz. It shows on the screen between quizzes, and in Results.</div></div><div class="set "><div class="opt" data-opt="autoScores"><label>Show the scoreboard automatically</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">On: it comes up every few questions (you choose how often in Quiz, under Game mode), and you can skip it. Off: only when you press Show the scoreboard.</div></div>
+        </div>
+          <div class="box pane pane-questions">
+          <h2>Answers</h2><div class="set "><div class="opt" data-opt="stepReveal"><label>Show answers one at a time</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">On: you press Next for each answer. Off: all the answers come up with the question.</div></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-buzz">
+          <div class="box pane pane-buzz">
+          <h2>Stop early buzzing</h2><div class="set "><div class="opt" data-opt="guard"><label>Countdown before the buzzers unlock</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">For Classic and tie-breakers, where players press red to buzz in. Press too early and the audience display says who it was, and the countdown starts again. Three times on one question and they're out of it. Steals get a 2 second countdown.</div></div><div class="set inline" id="guardRow"><label for="guardSecs">Countdown length</label><select id="guardSecs" onchange="act('option',{guardSeconds:+this.value})"></select></div><div class="set "><div class="opt" data-opt="spamMeter"><label>Show who's still pressing</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">While you read the question, the Quiz area shows who is pressing their buzzer, so you can wait until they stop.</div></div>
+        </div>
+          <div class="box pane pane-questions">
+          <h2>Phones as buzzers</h2><div class="set "><div class="opt" data-opt="virtualPads"><label>Players can use their phones</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">The lobby shows a QR code to scan. <b>Phones must be on the same Wi-Fi as the PC.</b> The address is <b id="padUrl"></b><span id="padCount"></span></div></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-sound">
+          <div class="box pane pane-questions">
+          <h2>Music and sound</h2>
+          <div id="soundState"></div>
+          <button class="go" id="startMusic" onclick="act('musicRestart')" style="width:100%;margin-bottom:8px">Start music</button>
+          <div class="row">
+            <button onclick="act('volume',{delta:-1})">Quieter</button><button onclick="act('volume',{delta:1})">Louder</button><button id="muteBtn" onclick="toggleMute()">Mute</button>
+          </div>
+          <div class="note"><b id="vol"></b> Added new sound files? Press "Start music" to load them.</div>
+        </div>
+          <div class="box pane pane-players">
+          <h2>Announcer</h2><div class="set "><div class="opt" data-opt="announcer"><label>The announcer talks</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">The voice that calls the scoreboard, the final scores and the big moments. The lines are sound files in <b>sounds/announcer</b>.</div></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-screen">
+          <div class="box pane pane-questions">
+          <h2>Theme</h2>
+          <select id="themeSel" onchange="act('option',{theme:this.value})" aria-label="Audience display theme"></select>
+          <div class="set "><div class="opt" data-opt="themeFx"><label>Moving extras (falling snow)</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div><div class="note">Only in themes that have them. Turn them off if the PC feels slow.</div></div><div class="note">Make your own: copy the <b>default</b> folder in <b>themes</b> and change the pictures (see HOW-TO-MAKE-A-THEME.txt there).</div>
+        </div>
+          <div class="box pane pane-players">
+          <h2>Curtains and lobby</h2>
+          <button id="closeCurtains" onclick="act('curtainDown')" style="width:100%">Close the curtains</button>
+          <div class="note" id="curtainNote"></div><div class="set "><div class="opt" data-opt="hallOfFame"><label>Show past winners in the lobby</label><div class="seg"><button data-on="1">On</button><button data-on="">Off</button></div></div></div>
+        </div>
+          <div class="box pane pane-howto" id="projBox">
+          <h2>Audience display window</h2>
+      <button onclick="act('openScreen')" style="width:100%">Open sound-enabled audience display window</button>
+      <div class="note">Opens the audience display in a separate Chrome or Edge window on the PC that can play sound without anyone clicking it. Close the old audience display tab afterwards.</div>
+      <div class="note" id="projSize"></div>
+        </div>
+        </div>
+        <div class="sec" id="sec-host">
+          <div class="box pane pane-players" id="hostBox">
+          <h2>Host control</h2>
+      <div class="note" id="hostNote" style="margin-top:0"></div>
+      <label for="hostNameIn" style="margin-top:8px">This phone or tablet's name</label>
+      <div class="row"><input id="hostNameIn" maxlength="30" onkeydown="if(keyOf(event)==='Enter')saveHostName()"><button onclick="saveHostName()" style="flex:none">Save</button></div>
+      <label style="margin-top:10px">Hand control to another phone or tablet</label>
+      <div id="hostWaiting"></div>
+      <button id="hostLetGo" onclick="act('hostRelease')" style="width:100%;margin-top:6px">Let go of control</button>
+      <label for="hostPinIn" style="margin-top:10px" id="hostPinLabel">Change the host PIN</label>
+      <div class="row"><input id="hostPinIn" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="4 to 8 numbers" autocomplete="off" onkeydown="if(keyOf(event)==='Enter')changePin()"><button onclick="changePin()" style="flex:none">Save PIN</button></div>
+      <div class="note" id="hostPinNote"></div>
+        </div>
+          <div class="box pane pane-questions hidden" id="awakeBox">
+          <h2>This phone or tablet</h2>
+      <label>Keep the screen on while you host</label>
+      <div class="row"><button id="awakeOn" onclick="setAwake(true)">On</button><button id="awakeOff" onclick="setAwake(false)">Off</button></div>
+      <div class="note" id="awakeNote"></div>
+        </div>
+          <div class="box pane pane-howto">
+          <h2>Keyboard</h2><div class="note" style="margin:0"><b>Space</b> or <b>Enter</b> does the big green button. <b>P</b> pauses or resumes the quiz. <b>Esc</b> goes back to Quiz.</div>
+        </div>
+        </div>
+        <div class="sec" id="sec-unit">
+          <div class="box pane pane-howto" id="unitBox">
+          <h2>This unit</h2>
+      <div class="note" id="unitNote" style="margin-top:0"></div>
+      <label style="margin-top:8px" for="unitOut">Sound comes out of</label>
+      <select id="unitOut" onchange="act('unit',{do:'output',name:this.value})"><option>Checking...</option></select>
+      <div class="inline" style="margin-top:6px">
+        <label>Volume <b id="unitVolNum"></b></label>
+        <div class="row" style="flex:1 1 auto"><button onclick="unitVol(-10)">Quieter</button><button onclick="unitVol(10)">Louder</button></div>
+      </div>
+      <div class="note" id="unitSoundNote"></div>
+      <div id="unitWifi">
+        <label style="margin-top:10px">Wi-Fi name and password</label>
+        <div class="row"><input id="unitWifiName" maxlength="32" placeholder="Name"><input id="unitWifiPass" maxlength="63" placeholder="Password, 8 or more"></div>
+        <button style="width:100%;margin-top:6px" onclick="unitWifiSet()">Change Wi-Fi</button>
+        <button id="unitWifiNew" class="hidden" style="width:100%;margin-top:6px" onclick="unitWifiRename()">Change the name to "I Knew That!"</button>
+        <div class="note">Phones and tablets need to join again afterwards, with the new password.</div>
+      </div>
+      <label style="margin-top:10px">Updates and quiz packs</label>
+      <button style="width:100%" onclick="$('unitZip').click()">Install a zip file</button>
+      <input type="file" id="unitZip" accept=".zip,application/zip" style="display:none" onchange="unitUpdate(this)">
+      <div class="note" id="unitUpd">A game update, or quizzes (a zip with a quizzes folder inside). Files with the same name are replaced. Your settings are kept.</div>
+      <div class="row" style="margin-top:10px">
+        <button id="unitReload" onclick="act('unit',{do:'reload'})">Restart audience display</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button id="unitRestart" class="amber" onclick="unitPower('restart')">Restart PC</button>
+        <button id="unitOff" class="red" onclick="unitPower('shutdown')">Shut down PC</button>
+      </div>
+      <div class="note">Restart and Shut down need a second tap. The PC's power button also shuts it down properly.</div>
+        </div>
+        </div>
+        <div class="sec" id="sec-about">
+          <div class="box pane pane-questions">
+          <h2>About I Knew That! <span id="aboutVersion" class="note" style="font-weight:normal"></span></h2>
+          <div id="aboutBy"><img src="/host/studio.png" alt="Vaguely Technical" width="384" height="200"><div><b>I Knew That!&trade;</b> The Big Buzzer Quiz<br>&copy; 2026 Vaguely Technical</div></div>
+          <div class="note" id="aboutCredits" style="margin:0"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loadingBox" class="box hidden" style="text-align:center;padding:40px 14px">
+    <h2 style="font-size:24px">Getting the questions...</h2>
+    <div>This usually takes a few seconds. Online questions can take up to 20 seconds if the internet is slow.</div>
+  </div>
+</div>
+
+<!-- bottom bar -->
+<div id="action"><i id="mcBar"></i><div class="wrap">
+  <div id="guide" onclick="foldGuide()"><div id="mc"><span id="mcNum"></span></div><div class="gt" id="gT"></div><div class="gx" id="gX"></div></div>
+  <div id="extras">
+    <button id="xPause" onclick="act('pause')">Pause quiz</button>
+    <button id="xClip" onclick="act('playClip')">Play clip again</button>
+    <button id="xJoin" onclick="act('coverJoin')">Let people join</button>
+    <button id="xSkipScores" onclick="act('skipScores')">Skip the scoreboard</button>
+    <button id="xScores" onclick="act('scores')">Show the scoreboard</button>
+    <button id="xAgain" onclick="act('start')">Play this quiz again</button>
+    <button id="xReload" onclick="act('reload')">Try online again</button>
+    <button id="xSetup" onclick="act('lobby')">Change the quiz</button>
+    <button id="xStop" onclick="act('stop')">Stop timer</button>
+    <button id="xSkip" onclick="act('skip')">Skip question</button>
+    <button id="xEnd" class="red" onclick="act('end')">End quiz</button>
+    <button id="xReset" class="red" onclick="act('resetScores')">Reset scores</button>
+    <button id="xLobby" onclick="act('lobby')">Back to the lobby</button>
+    <button id="xRules" onclick="toggleRules()">Show the rules</button>
+    <button id="xPractice" onclick="act('practice')">Practice question</button>
+    <button id="xMiniEnd" onclick="act('miniEnd')">Back to quiz</button>
+  </div>
+  <button id="xMore" class="hidden" onclick="toggleMore()">More</button>
+  <button id="mainBtn" class="go" onclick="main()"><span id="mainTxt">Load quiz</span><span class="key">or press Space</span></button>
+</div></div>
+<div id="moreSheet" class="box" role="dialog" aria-label="More"><div id="moreList"></div></div>
+
+<div id="btShade" onclick="act('buzzTest',{mode:'close'})"></div>
+<div id="bt" role="dialog" aria-label="Buzzer test">
+  <div class="head"><h2>Buzzer test</h2><button onclick="act('buzzTest',{mode:'close'})">Close</button></div>
+  <div class="body">
+    <div id="btStatus"></div>
+    <div class="field" style="margin-top:10px"><label>Light the handsets</label>
+      <div class="seg" id="btModes" role="group" aria-label="Lights">
+        <button data-m="all">All on</button><button data-m="cycle">Cycle through</button><button data-m="flash">Flash</button><button data-m="off">All off</button>
+      </div>
+    </div>
+    <div class="note">Tap a handset to light just that one. Press any button on a handset and it shows here. While this is open, presses don't join players or answer.</div>
+    <div id="btGrid"></div>
+    <div id="btLast"></div>
+  </div>
+</div>
+
+<div id="presetMenu" class="box" role="dialog" aria-label="Player presets"><h2>Player presets</h2>
+  <div class="note">Names and buzzer sounds for the buzzers, ready before the curtain goes up. Load one and each name comes up on the audience display: they press any free red buzzer to make it theirs. Presets are text files in the <b>players</b> folder, one player per line, like <b>Gran, Choir</b>.</div>
+  <div id="presetMsg"></div>
+  <div id="presetList"></div>
+  <div class="field" style="margin-top:8px"><label for="presetName">Save the buzzer players here as a preset</label>
+    <div class="row"><input id="presetName" maxlength="40" placeholder="e.g. Family" style="flex:1"><button onclick="savePreset()" style="flex:none">Save</button></div></div>
+</div>
+
+<!-- the host PIN, and "another phone or tablet is the host" -->
+<div id="gate" class="hidden">
+  <div class="gbox">
+    <div class="gtitle"><span><img src="/host/logo.png" alt="I Knew That! The Big Buzzer Quiz" width="540" height="240"></span></div>
+    <div class="box" id="gPin">
+      <h2 id="gPinHead">Type the host PIN</h2>
+      <div class="note" id="gPinNote"></div>
+      <input id="gPinIn" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" aria-label="Host PIN" onkeydown="if(keyOf(event)==='Enter')sendPin()">
+      <button class="go big" id="gPinBtn" onclick="sendPin()">Unlock</button>
+      <div class="err" id="gPinErr"></div>
+    </div>
+    <div class="box hidden" id="gLock">
+      <h2 id="gLockHead"></h2>
+      <div class="gnote" id="gLockNote"></div>
+      <div id="gLockText"></div>
+      <button class="go big" id="gLockBtn" onclick="askHost()">Ask to take over</button>
+    </div>
+  </div>
+</div>
+<div id="askShade"></div>
+<div id="askBox" class="box" role="alertdialog" aria-label="Someone wants to be the host">
+  <h2 id="askHead"></h2>
+  <div id="askText"></div>
+  <div class="row" style="margin-top:12px"><button class="go" onclick="answerAsk(true)">Hand over</button><button onclick="answerAsk(false)">Keep control</button></div>
+</div>
+<div id="toast"></div>
+
+<!-- the Wi-Fi has dropped out: everything goes dark, and nothing can be pressed, until it's back -->
+<div id="linkLost" class="hidden" role="alert"><div><div class="ll1">Wi-Fi connection lost</div><div class="ll2">Hang on, reconnecting...</div><div class="ll3" id="linkSecs"></div><div class="ll4">The game is still running. Nothing you press now will count, so there's no need to keep tapping. If it doesn't come back, check this device is still on the quiz Wi-Fi.</div></div></div>
+
+<script src="/host/builder.js"></script>
+<script src="/host/basics.js"></script>
+<script src="/host/connection.js"></script>
+<script src="/host/areas.js"></script>
+<script src="/host/layout.js"></script>
+<script src="/host/keep-awake.js"></script>
+<script src="/host/pin.js"></script>
+<script src="/host/results.js"></script>
+<script src="/host/buzzer-test.js"></script>
+<script src="/host/players.js"></script>
+<script src="/host/settings.js"></script>
+<script src="/host/this-unit.js"></script>
+<script src="/host/page.js"></script>
+<script src="/host/set-up.js"></script>
+<script src="/host/questions.js"></script>
+<script src="/host/presets.js"></script>
+<script src="/host/mini-games.js"></script>
+<script src="/host/bottom-bar.js"></script>
+<script src="/host/start.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I Knew That! controller</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#12062f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="/pad/phone.css">
+</head>
+<body class="hs-none">
+  <div class="top">
+    <button id="me" aria-label="Your name: tap to change your name or buzzer sound"><span id="who">I Knew That!</span><span class="pill">Edit</span></button>
+    <button id="sndBtn" class="pill" aria-label="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.3 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/><path class="x" d="M15 9.4l1.4-1.4 2.6 2.6 2.6-2.6 1.4 1.4-2.6 2.6 2.6 2.6-1.4 1.4-2.6-2.6-2.6 2.6-1.4-1.4 2.6-2.6z"/></svg></button>
+    <div id="score"></div>
+  </div>
+  <div id="teamTag"></div>
+  <div id="card" aria-live="polite"><div class="status">Connecting...</div></div>
+  <div class="handset">
+    <button class="red" data-b="red" aria-label="Red buzzer"><span class="dome"><b>Buzz</b></span></button>
+    <button class="col blue" data-b="blue" aria-label="Blue"><span class="at"></span></button>
+    <button class="col orange" data-b="orange" aria-label="Orange"><span class="at"></span></button>
+    <button class="col green" data-b="green" aria-label="Green"><span class="at"></span></button>
+    <button class="col yellow" data-b="yellow" aria-label="Yellow"><span class="at"></span></button>
+  </div>
+  <div id="sheet" role="dialog" aria-label="Your name and buzzer sound"></div>
+  <div id="flash" aria-live="assertive"><div class="fw"><div class="ft" id="flashT"></div><div class="fs" id="flashS"></div></div></div>
+  <div id="off"><div><div class="big">Wi-Fi connection lost</div><br>Hang on, trying to reconnect...<br><br><small>If it doesn't come back, check this phone is still on the quiz Wi-Fi.</small></div></div>
+
+<script src="/pad/phone.js"></script>
+</body>
+</html>

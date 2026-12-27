@@ -1,0 +1,41 @@
+/* I Knew That! theme: Christmas
+   Snowy navy podiums, a cream question panel with holly, red and gold final podium, candy-cane pause sign,
+   and snow falling behind everything. Pictures that aren't in this folder (domes, tags, buttons...) come from
+   the default theme. The buzzer and answer colours stay the same, because they match the handsets. */
+:root { --neon:1; }   /* the neon logo flickers now and then */
+:root {
+  --night:#5a0b14;   /* dark text on light boxes (question panel, white tags) */
+  --deep:#050c1e;    /* behind the background picture while it loads */
+  --glow:#1f7a46;
+  --lav:#ffe0a3;     /* soft text: scores, labels, small print */
+
+  /* this theme's question panel and media frame have bigger corners (room for the holly and snow) */
+  --sl-panel:280; --bw-panel:12.963vh; --bo-panel:4.444vh;
+  /* the final podium steps have room above them for the snow */
+  --sl-step:60;   --bw-step:2.778vh;   --bo-step:1.667vh;
+}
+.podium.buzzing .base { box-shadow:inset 0 .3vh 0 rgba(255,255,255,.18), 0 .8vh 0 #071634, 0 0 0 .5vh #fff, 0 0 4vh rgba(255,42,42,.7); }
+#lobbyStatus { color:rgba(255,224,163,.6); }
+/* the small print at the bottom of the lobby sits on snow: dark outline so it can be read */
+.hint, #hostAddr { color:#fff; text-shadow:0 0 .4vh #06122b, 0 0 .8vh #06122b, 0 .2vh .3vh #06122b; }
+#hostAddr b { color:#ffe0a3; }
+/* the lobby number tiles can sit on the snowdrift: dark outline on their text, and a darker see-through fill */
+.stat b, .stat span { text-shadow:0 0 .4vh #06122b, 0 0 .9vh #06122b, 0 .2vh .4vh #06122b; }
+.stat { background-color:rgba(6,18,43,.35); }
+#pause { background:radial-gradient(ellipse 70% 60% at 50% 30%, rgba(200,20,40,.45), transparent 70%), rgba(5,14,34,.94); }
+#loading { background:rgba(5,14,34,.85); }
+
+/* Falling snow: --fx-count little snowflakes drift down behind the boxes and text. Each one gets random numbers
+   --r1 to --r4 (0 to 1) for its place, size, speed and delay. Every sixth one is a crystal (flake.webp).
+   They stop during questions and the pause screen, and the host can turn them off in Settings.
+   To remove the snow from this theme, set --fx-count:0 (or delete everything from here down). */
+:root { --fx-count:100; }
+#fx i { position:absolute; top:0; left:calc(var(--r1) * 100%); width:calc(.6vh + var(--r2) * var(--r2) * 1.9vh); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, #fff 0 30%, rgba(255,255,255,.7) 45%, rgba(255,255,255,0) 70%); opacity:calc(.45 + var(--r3) * .55);
+  animation:bq-snow calc(10s + var(--r4) * 12s) linear calc(var(--r3) * -22s) infinite; }
+#fx i:nth-child(6n) { width:calc(1.8vh + var(--r2) * 1.6vh); border-radius:0; background:url(flake.webp) center / contain no-repeat; }
+@keyframes bq-snow {
+  from { transform:translate(0, -5vh) rotate(0deg); }
+  to   { transform:translate(calc((var(--r2) - .5) * 14vh), 105vh) rotate(calc(var(--r1) * 360deg)); }
+}
+@media (prefers-reduced-motion: reduce) { #fx { display:none; } }

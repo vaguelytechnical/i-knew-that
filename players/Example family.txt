@@ -1,0 +1,15 @@
+# I Knew That! players: load a preset on the host panel, under Players > Presets (in the lobby).
+# Presets are for the buzzer handsets (phones set themselves up).
+#
+# One player per line: name, buzzer sound.
+#   - When you load it, each name comes up on the audience display ("Gran, press your buzzer"), and
+#     the next free handset pressed becomes theirs. So nobody needs to swap handsets.
+#   - The buzzer sound is the name of a file in sounds/buzzers, without the .mp3. Leave it out to be
+#     given a free one.
+#   - Names can be up to 16 letters. Lines starting with # are notes.
+# Copy this file to make your own (any name ending in .txt), or set the players up on the host panel
+# and press Save in Presets.
+Alex, Air horn
+Mum, Doorbell
+Dad, Cowbell
+Gran, Choir

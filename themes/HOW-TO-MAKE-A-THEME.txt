@@ -1,0 +1,138 @@
+HOW TO MAKE A THEME
+===================
+A theme changes how the audience display looks: the background, the logo, the buzzer domes, and the boxes
+behind the text. Each theme is a folder in here:
+  default     the red theatre: velvet curtains drawn back, gold trim, a dark stage
+  purple      the purple studio (the default look before the red theatre)
+  christmas   snowy night with fairy lights and Christmas trees, falling snow, holly, candy canes
+  emerald     a simple example, made by recolouring some of the default pictures
+The buzzer domes and the answer colours (blue, orange, green, yellow) stay the same in every theme,
+because they match the buttons on the handsets.
+The opening (spotlights on red curtains, then curtain up) always uses the red curtains, whatever the
+theme: the intro-curtain and intro-valance pictures in the default folder.
+
+1. Copy the "default" folder (or the theme closest to what you want) and give the copy a new name,
+   for example "birthday".
+   (You only need to keep the files you change. Anything missing comes from "default".)
+2. Change the pictures in any image editor. Keep the names (logo, background, podium...); the file type
+   can be anything: .webp, .png or .jpg. WebP is the smallest (the pictures that come with the game
+   are WebP; most image editors and Paint.NET save it, or convert with squoosh.app). If a folder has
+   two versions of a picture (logo.png and logo.webp), the newest file is used, so you can simply
+   save your new logo.png next to the old logo.webp.
+   Pictures with see-through parts must be .webp or .png; keep the edges see-through where the default
+   ones are.
+3. On the host panel, open Settings and pick your theme under "Audience display look (theme)".
+   It changes straight away. Change a picture and want to see it? Pick another theme and back again.
+
+THE PICTURES
+------------
+  Picture                 Size   What it is (sizes in pixels)
+  background         1920 x 1080   The whole background (1920 x 1080). Any size works; it fills the screen.
+  logo                1820 x 917   The title on the lobby screen.
+  dome-off             657 x 522   Buzzer dome, not lit (empty seats, players waiting).
+  dome-on              660 x 522   Buzzer dome, lit red (joined, can buzz in, buzzing).
+  dome-blue            660 x 522   Dome showing the answer a player picked: blue (A).
+  dome-orange          660 x 522   Dome showing the answer a player picked: orange (B).
+  dome-green           657 x 522   Dome showing the answer a player picked: green (C).
+  dome-yellow          660 x 522   Dome showing the answer a player picked: yellow (D).
+  podium               448 x 208   The name box under each dome.
+  podium-right         448 x 208   Name box when that player got it right.
+  podium-wrong         448 x 208   Name box when that player got it wrong.
+  podium-empty         448 x 208   Name box for an empty seat.
+  question-panel      1504 x 714   The box behind the question.
+  media-frame         1504 x 714   The frame behind a picture or video question.
+  answer-blue         1376 x 374   Answer bar A.
+  answer-orange       1378 x 374   Answer bar B.
+  answer-green        1376 x 374   Answer bar C.
+  answer-yellow       1378 x 374   Answer bar D.
+  answer-empty        1376 x 374   An answer bar before its answer is shown.
+  button-blue          264 x 264   The round button at the start of answer bar A.
+  button-orange        267 x 264   Round button, answer bar B.
+  button-green         264 x 264   Round button, answer bar C.
+  button-yellow        267 x 264   Round button, answer bar D.
+  tag-white            434 x 142   Label: game mode (Buzz If You Know).
+  tag-red              434 x 142   Label: Classic, Expert, Sudden death.
+  tag-yellow           434 x 142   Label: Fastest Finger, No points; also the "sound is off" banner.
+  tag-cyan             434 x 142   Label: Super easy.
+  tag-green            434 x 142   Label: Easy.
+  tag-orange           434 x 142   Label: Normal.
+  tag-pink             434 x 142   Label: Custom quiz.
+  pill                 416 x 106   Small info labels (start screen, places 4th and below).
+  pill-warn            416 x 106   Small warning label.
+  tile                 336 x 256   Number tiles on the lobby (questions, seconds, teams).
+  tile-highlight       336 x 256   The players tile on the lobby.
+  row                  840 x 212   A row on the leaderboard and the pause screen.
+  row-gold             840 x 212   The leader's row.
+  step                 784 x 616   Final podium block, 2nd and 3rd place.
+  step-gold            784 x 616   Final podium block, 1st place.
+  card                776 x 1096   The white card behind the phone QR code.
+  pause-icon           526 x 546   The pause sign on the pause screen.
+
+The domes, round buttons and pause sign are drawn slightly bigger than the thing itself, so there is
+room around them for their glow. Keep your dome in the same place in the picture.
+
+BOXES STRETCH (9-slice)
+-----------------------
+Boxes on screen come in lots of sizes, so their pictures stretch like this: the four corners stay
+exactly as drawn, the edges stretch along their length, and the middle stretches to fill.
+The corner size is measured from each edge of the picture (including the see-through margin):
+
+  podium, podium-right, podium-wrong, podium-empty                  corners 52 px   (--sl-podium)
+  question-panel, media-frame                                       corners 212 px  (--sl-panel)
+  answer-blue, answer-orange, answer-green, answer-yellow,
+  answer-empty                                                      corners 186 px  (--sl-answer)
+  tag-*                                                             corners 68 px   (--sl-tag)
+  pill, pill-warn                                                   corners 52 px   (--sl-pill)
+  tile, tile-highlight                                              corners 52 px   (--sl-tile)
+  row, row-gold                                                     corners 54 px   (--sl-row)
+  step, step-gold                                                   corners 40 px   (--sl-step)
+  card                                                              corners 172 px  (--sl-card)
+
+So: keep rounded corners, glows and shadows inside those corner areas, and make the middle a plain
+stretchable fill (a top-to-bottom gradient is fine). If you keep the default picture sizes, nothing
+else needs changing.
+
+If your pictures need different corners, set the numbers in your theme's theme.css. For example:
+  :root { --sl-panel:260; --bw-panel:12vh; --bo-panel:7vh; }
+  --sl-   the corner size in the picture, in pixels
+  --bw-   how big that corner is on screen (vh = 1% of the screen's height)
+  --bo-   how far the picture reaches outside the box, for shadows and glows
+
+THEME.CSS (optional)
+--------------------
+Each theme can have a theme.css for colours, fonts and anything else (see default/theme.css).
+Colours there are used for text and for things the game draws itself: the timer ring, the
+equaliser bars, team colours, and the answer colours' glows. You can also use your own font:
+put the font file in your theme folder and add it in theme.css (example in default/theme.css).
+
+Moving extras: theme.css can add little moving particles behind the boxes and text. Set --fx-count
+to how many you want, then style "#fx i" (each particle) and give it an animation. Every particle gets
+four random numbers, --r1 to --r4 (between 0 and 1), to vary its place, size, speed and delay. The
+christmas theme uses them for falling snow (plus flake.webp crystals): look at the end of its theme.css
+to see how. Put any pictures your theme.css uses in the theme's folder and refer to them by file name
+only, for example url(flake.webp).
+Keep particles small and few (up to about 80): big moving layers make a slow PC lag. They stop by
+themselves during questions and the pause screen, the host can turn them off in Settings
+("Moving extras"), and they don't run if the PC is set to reduce motion.
+
+Neon logo: if your logo looks like a neon sign, or you use the default one, add :root { --neon:1; } to
+theme.css and a letter flickers now and then. The game finds the letters in the picture by itself.
+
+Swaying curtains: if your background is curtains, add :root { --curtain-sway:1; } to theme.css and
+the hanging fabric sways gently, as if there's a breeze behind it (2 sways twice as much). The top
+of the picture stays still (the curtain rail), and so does the floor (the bottom seventh or so).
+It stops at the same times as the moving extras. The default theme does this.
+
+See-through boxes: to stop thin lines appearing where box pictures are cut (at some Windows display
+scalings), the game draws a second copy of the picture behind these solid boxes: question panel,
+media frame, answer bars, labels, leaderboard rows, final podium, QR card. If you make one of them
+see-through, the copy would show through, so add a line to your theme.css to turn it off for that box,
+for example:  .brow { --fp:none; }   (leaderboard rows)   or   #qpanel { --fp:none; }   (question panel)
+For the answer bars use:  .plate::before { background:none; }
+
+Bigger corners: the christmas question panel has bigger corners than the default (room for the
+holly), and room above the final podium blocks for snow. Its theme.css shows the numbers that go
+with that.
+
+Things drawn by the game itself (not pictures): the timer ring, confetti, the equaliser on sound
+questions, team colour stripes, and all text. Change their colours in theme.css.

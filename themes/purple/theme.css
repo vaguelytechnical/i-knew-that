@@ -1,0 +1,26 @@
+/* I Knew That! theme: Purple (the purple studio, which was the default look before the red theatre)
+   This file is loaded after the audience display's own styles, so anything here wins.
+   A theme folder only needs the files it changes: anything missing comes from the default theme.
+
+   Colours used for text and for things drawn by the game itself
+   (the timer ring, the equaliser bars, team colours, confetti glow): */
+:root { --neon:1; }   /* the neon logo (from the default theme) flickers now and then */
+:root {
+  --night:#1b0a4a;   /* dark text on light boxes (question panel, white tags, QR card) */
+  --deep:#12062f;    /* shown behind the background picture while it loads */
+  --lav:#b9a8ff;     /* soft text: scores, labels, small print */
+  --ink:#ffffff;     /* main text */
+  --red:#ff2a2a;     /* "red buzzer" text, timer when time is nearly up */
+  --blue:#1f8bff; --orange:#ff8a00; --green:#2ecc40; --yellow:#ffd60a;   /* answer colours (glows, timer) */
+  --pink:#ff6bd6; --teal:#2ee6d6; --purple:#a77bff; --lime:#b6ff3b;     /* team colours */
+}
+
+/* Fonts. To use your own, put the font file in this folder and add for example:
+   @font-face { font-family:'My Font'; src:url(my-font.woff2); }
+   :root { --display:'My Font'; }
+   --display is the big chunky font (titles, names, answers); --body is everything else. */
+
+/* Box pictures stretch like "9-slice" images: the corners keep their shape and the middle stretches.
+   If your pictures have bigger or smaller corners than the default ones, change these numbers
+   (see HOW-TO-MAKE-A-THEME.txt). For example, for a question panel with bigger corners:
+   :root { --sl-panel:260; --bw-panel:12vh; } */

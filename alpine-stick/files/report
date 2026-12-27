@@ -1,0 +1,35 @@
+#!/bin/sh
+# I Knew That! stick: a report about the hardware (USB devices, Wi-Fi, displays, kernel messages) and the game's log.
+# Written 1.5 and 5 minutes after start-up; it's saved on the stick as buzz-quiz/data/buzz-report.txt,
+# to help sort out an adapter that doesn't work.
+. /etc/buzz-quiz/buzz.conf
+OUT=$GAME/data/buzz-report.txt
+[ -d "$GAME/data" ] || exit 0
+{
+  echo "Quiz stick report, $(date)"
+  echo "Kernel $(uname -r), up $(cut -d' ' -f1 /proc/uptime) seconds"
+  echo; echo "== USB devices"; lsusb 2>&1
+  for d in /sys/bus/usb/devices/*; do
+    [ -f "$d/idVendor" ] && echo "$(cat $d/idVendor):$(cat $d/idProduct) $(cat $d/manufacturer 2>/dev/null) $(cat $d/product 2>/dev/null)"
+  done
+  echo; echo "== Firmware: $(ls /lib/firmware 2>/dev/null | wc -l) entries in /lib/firmware"
+  echo; echo "== Wi-Fi"; cat /run/buzz-wifi/state 2>&1
+  for r in /sys/class/rfkill/rfkill*; do
+    [ -e "$r/type" ] && echo "rfkill $(cat $r/type) $(cat $r/name) soft=$(cat $r/soft) hard=$(cat $r/hard)"
+  done
+  iw dev 2>&1
+  iw list 2>/dev/null | grep -A8 'Supported interface modes'
+  rc-service hostapd status 2>&1
+  echo; echo "== Services"; rc-status 2>&1
+  echo; echo "== Network"; ip addr 2>&1
+  echo; echo "== Displays"
+  for c in /sys/class/drm/card*-*; do [ -e "$c/status" ] && echo "${c##*/} $(cat $c/status)"; done
+  echo; echo "== Screen modes (what the screen offers, and what was chosen)"; cat /tmp/buzz-screen.txt 2>&1
+  echo; echo "== Audience display (kiosk) log"; tail -40 /tmp/buzz-kiosk-log.txt 2>&1
+  echo; echo "== Game log"; tail -60 /var/log/buzz-quiz.log 2>&1
+  echo; echo "== Kernel messages"
+  dmesg 2>&1 | grep -iE 'rtw|rtl|wlan|80211|firmware|ms91|rfkill|usb [0-9.-]+: (new|Product|Manufacturer)' | tail -150
+  echo; echo "== System log"
+  grep -iE 'dnsmasq|hostapd|wlan' /var/log/messages 2>/dev/null | tail -80
+} > "$OUT.new" 2>&1
+chmod 644 "$OUT.new" && mv "$OUT.new" "$OUT"

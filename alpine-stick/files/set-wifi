@@ -1,0 +1,21 @@
+#!/bin/sh
+# I Knew That! stick: changes the PC's own Wi-Fi name and password (host panel > Settings > This unit).
+#   set-wifi NAME PASSWORD
+# Saves it to the stick, then restarts the Wi-Fi a moment later (phones must join again).
+CONF=/etc/hostapd/hostapd.conf
+NAME=$1
+PASS=$2
+[ -f "$CONF" ] || { echo "This PC isn't making its own Wi-Fi." >&2; exit 1; }
+len=${#NAME}
+[ "$len" -ge 1 ] && [ "$len" -le 32 ] || { echo "The name must be 1 to 32 letters." >&2; exit 1; }
+len=${#PASS}
+[ "$len" -ge 8 ] && [ "$len" -le 63 ] || { echo "The password must be 8 to 63 characters." >&2; exit 1; }
+case "$NAME$PASS" in *"
+"*) echo "No line breaks, please." >&2; exit 1;; esac
+NAME="$NAME" PASS="$PASS" awk '
+  /^ssid=/ { print "ssid=" ENVIRON["NAME"]; next }
+  /^wpa_passphrase=/ { print "wpa_passphrase=" ENVIRON["PASS"]; next }
+  { print }' "$CONF" > "$CONF.new" && chmod 0600 "$CONF.new" && mv -f "$CONF.new" "$CONF" || exit 1
+lbu commit >/dev/null 2>&1 || echo "Changed, but saving to the stick failed: it goes back after a restart." >&2
+( sleep 3; rc-service hostapd restart >/dev/null 2>&1 ) </dev/null >/dev/null 2>&1 &
+exit 0

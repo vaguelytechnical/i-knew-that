@@ -1,0 +1,27 @@
+#!/bin/sh
+# I Knew That! stick: keeps the Wi-Fi going. Starts it when a Wi-Fi adapter is plugged in after start-up
+# (or tries again if it stopped, 3 times), and writes how it's going to /run/buzz-wifi/state, which the
+# audience display and host panel show:  none (no adapter), starting, on, failed (the adapter didn't start).
+# Started by /etc/local.d/buzz-wifi.start; does nothing when the PC doesn't make its own Wi-Fi.
+[ -e /etc/runlevels/default/hostapd ] || exit 0
+ST=/run/buzz-wifi
+mkdir -p $ST && chmod 755 $ST
+say() { [ "$(cat $ST/state 2>/dev/null)" = "state=$1" ] && return; printf 'state=%s\n' "$1" > $ST/state.new && chmod 644 $ST/state.new && mv $ST/state.new $ST/state; }
+
+tries=0
+while :; do
+  if [ ! -e /sys/class/net/wlan0 ]; then
+    say none; tries=0
+  elif pidof hostapd >/dev/null; then
+    say on
+  elif [ $tries -lt 3 ]; then
+    say starting; tries=$((tries + 1))
+    rfkill unblock wifi 2>/dev/null
+    ifup wlan0 >/dev/null 2>&1
+    rc-service hostapd restart >/dev/null 2>&1
+    sleep 15; continue
+  else
+    say failed
+  fi
+  sleep 5
+done

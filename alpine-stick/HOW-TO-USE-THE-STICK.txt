@@ -1,0 +1,136 @@
+THE I KNEW THAT! STICK
+======================
+buzz-quiz-stick.img is a USB stick image: Alpine Linux, the game and your quizzes, all set up. It isn't in the download:
+make it on a Linux PC with build-image.sh (the top of that file says how).
+Plug it into a PC (made for the HP 260 G1 Desktop Mini), press the power button, and about a minute
+later the quiz is full screen on the audience display, with sound. Everything runs from memory; your quizzes,
+settings and updates are saved back to the stick. Nothing is installed on the PC (Windows is left alone).
+
+Wi-Fi when it's new:   I Knew That!   password: buzz- and 4 numbers (build-image.sh shows it when it finishes,
+                       and it's on the host panel, under Settings > This unit)
+Host panel:            192.168.4.1    (on a phone or tablet joined to that Wi-Fi)
+
+
+WHAT YOU NEED
+-------------
+- A good USB 3 stick, 4 GB or more (SanDisk, Samsung or Kingston). It gets wiped.
+- The PC with 4 GB of memory.
+- A USB Wi-Fi adapter that Linux can run as a hotspot (the HP 260 G1 has no Wi-Fi). MediaTek chips
+  are the safest: MT7610U (for example ALFA AWUS036ACHM), MT7612U (ALFA AWUS036ACM) or MT7921AU
+  (EDUP EP-AX1672, Netgear A8000). Realtek RTL8811CU / RTL8821CU adapters may work too.
+  No adapter? A travel router plugged into the PC's network port works instead (see the end).
+
+
+1. WRITE THE STICK (on your Windows PC)
+---------------------------------------
+Download Rufus (rufus.ie). Pick the stick, press SELECT and choose buzz-quiz-stick.img, press START. It takes a few minutes. (balenaEtcher works too.)
+When it's done the stick shows up in Windows as BUZZQUIZ. Copy your sound files into its
+buzz-quiz\sounds folder (music, effects and buzzer sounds: see HOW-TO-ADD-SOUNDS.txt there).
+
+
+2. THE PC'S BIOS (once)
+-----------------------
+Switch the PC on and keep tapping F10 for HP Computer Setup. The names vary a little, but look for:
+- Secure Boot: Disable.   Legacy Support (or Legacy Boot): Enable.
+- Boot order: USB first, so it starts from the stick by itself.
+- After Power Loss: Power On (optional: it then also starts when the mains is switched on).
+Save and exit.
+
+
+3. SWITCH ON
+------------
+Plug in the stick (a back USB port), the Wi-Fi adapter, the Buzz dongles and the audience display. Press the
+power button. About a minute later the quiz is on the audience display. (If it starts Windows instead, tap F9
+while it starts and choose the USB stick, then fix the boot order in step 2.)
+
+
+USING IT
+--------
+1. On a phone or tablet, join the Wi-Fi "I Knew That!", open the browser and type
+   192.168.4.1     That's the host panel. Add it to the home screen for next time.
+   (Phones may say the Wi-Fi has no internet. Choose to stay connected.)
+   The very first time, it asks you to choose a host PIN (4 to 8 numbers). Other phones and tablets need
+   it to control the quiz, and only one controls it at a time (Settings > Host control hands over).
+   Forgotten it? Delete buzz-quiz\data\host.json on the stick (on a PC), then choose a new one.
+2. Host panel > Settings > This unit:
+   - Wi-Fi name and password: change them here. Phones then join again with the new ones.
+     They're kept on the stick (buzz-quiz\data\appliance.json), so stick updates don't reset them.
+   - Sound comes out of: "Audience display" (its speakers, through the video cable) or
+     "Speaker socket on the PC". Quieter and Louder set the volume.
+   - Install a zip file: game updates, or quizzes (a zip with a quizzes folder inside).
+   - Restart audience display, Restart PC, Shut down PC (tap twice).
+3. With phone controllers on, the audience display shows a QR code for players to scan (see PHONES).
+4. Press the PC's power button to shut down.
+
+Saving: changes are saved to the stick within a minute, straight away after an update or a Wi-Fi
+change, and when you shut down. If the power is cut you lose at most the last minute of changes, and
+the system itself can't be damaged: it loads fresh from the stick every time.
+
+Online quizzes need the internet: plug a network cable with internet into the PC's network port. Without
+it, the host panel says so and you play your own quizzes (the quizzes folder). Plugging the cable in is
+noticed within 30 seconds.
+
+
+PHONES
+------
+With phone controllers on (host panel > Settings), the audience display shows a QR code and the Wi-Fi name
+and password. Players join the quiz Wi-Fi first (phones may say it has no internet: choose to stay
+connected), then point their phone's camera at the QR code. It opens the buzzer in the phone's browser,
+with vibration and full screen. No camera app? Open the browser and type 192.168.4.1/pad.
+If a phone reloads the page, or the browser is closed and opened again, it carries on as the same player.
+
+
+WHAT THE AUDIENCE DISPLAY SHOWS BEFORE YOU START
+-------------------------------------------------
+Bottom right of the start screen, until everything's ready:
+- Wi-Fi: its name and password, or what's wrong with the adapter (none found, or it didn't start).
+- Host not connected, and the address to type in (Host controls: 192.168.4.1).
+- No buzzers found (when the buzzer dongle isn't plugged in and phone controllers are off).
+It goes away once the host panel is connected and there are buzzers or phones to play with. The host
+panel shows the same things (Settings > This unit, and the Players box). Keyboards can't play: buzzers
+or phones only.
+A Wi-Fi adapter plugged in after start-up is started by itself within a few seconds.
+If the audience display is ever left blank (white) for 2 minutes, the quiz PC reopens it by itself.
+If the Wi-Fi doesn't work: 1.5 and 5 minutes after start-up the quiz PC writes a report to the
+stick, in buzz-quiz\data\buzz-report.txt. It lists the USB devices and what the Wi-Fi adapter did,
+which helps work out what's wrong.
+
+
+ADDING QUIZZES, SOUNDS AND UPDATES
+----------------------------------
+- From the tablet: host panel > Settings > This unit > Install a zip file.
+- Or on Windows: shut the quiz PC down, plug the stick into Windows, and use its buzz-quiz folder
+  like your normal game folder (quizzes, players, sounds, themes, or unzip an update over it). Leave the other
+  folders and files on the stick alone. Plug it back in and switch on.
+- Keep a spare: Win32 Disk Imager can "Read" the stick into an image file, and Rufus can write that
+  image onto another stick.
+
+
+WI-FI WITHOUT AN ADAPTER: A TRAVEL ROUTER
+----------------------------------------
+A small travel router (for example GL.iNet) plugged into the PC's network port, powered from one of its
+USB ports. Set its Wi-Fi name and password on its own set-up page. The host panel address is then
+shown on the audience display under "Host controls". In the router's settings, reserve that address for the PC.
+
+
+MAINTENANCE (with a keyboard)
+-----------------------------
+Ctrl+Alt+F2 shows a text console: log in as  root  (no password). Ctrl+Alt+F1 goes back to the quiz.
+- What the game is doing:          less /var/log/buzz-quiz.log
+- What the audience display is doing:     less /tmp/buzz-kiosk-log.txt
+- Restart the game:                rc-service buzz-quiz restart
+- Is the Wi-Fi running?            rc-service hostapd restart   (shows why not, if it can't start)
+- Update Alpine itself (with a network cable plugged in, now and then):
+      apk update && apk upgrade && lbu commit
+- Give root a password:            passwd   then   lbu commit
+- After changing any system file in /etc by hand:   lbu commit
+
+
+IF SOMETHING'S WRONG
+--------------------
+"Mounting boot media failed" at start-up: plug the stick into a different USB port (a back one).
+Black screen: Ctrl+Alt+F2, log in as root, and look at the two logs above.
+No Wi-Fi: the start screen says what's wrong (bottom right). Try another USB socket, then restart.
+  Some adapters can't make a hotspot on Linux: the report on the stick (see above) shows it.
+No sound: Settings > This unit > Sound comes out of. Try the other choice and press Louder.
+Buzzers not found: unplug the dongle and plug it back in (the game checks every 3 seconds).

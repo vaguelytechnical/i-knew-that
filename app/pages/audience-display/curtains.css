@@ -1,0 +1,29 @@
+/* ---------- the curtain intro: red curtains, roaming spotlights, then curtain up (always these red curtains,
+   whatever the theme: the pictures come from the default theme) ---------- */
+#curtainUp { position:fixed; inset:0; z-index:200; display:none; overflow:hidden; pointer-events:none; isolation:isolate; }   /* (isolate: its light falls on the curtain only, not on the lobby behind) */
+#curtainUp.on { display:block; }
+#curtainUp > * { position:absolute; inset:0; }
+#introCurtain { background:#2a0306 url("/theme/intro-curtain?t=default") center bottom / cover no-repeat; will-change:transform;
+  border-radius:0 0 1px 1px; }   /* (the tiny corners stop some browsers skipping the lobby background behind it, which showed as a flash of wrong colours) */
+#introLogo, #introNeon { position:absolute; left:50%; top:41%; width:min(50vw, 89vh); height:33vh; transform:translate(-50%, -50%) rotate(-1deg);
+  background:var(--g-logo) center / contain no-repeat; filter:drop-shadow(0 1.2vh 1.4vh rgba(0,0,0,.55)); }
+/* a neon logo also glows by itself in the dark: the same picture again, in front of the darkness (curtains.js sets how bright) */
+#introNeon { opacity:0; filter:none; }
+/* the strapline, in small neon letters under a neon logo */
+#introStrap { position:absolute; left:0; right:0; top:59.5%; text-align:center; font-family:var(--display); font-weight:500; font-size:4.6vh; line-height:1.2; letter-spacing:.04em; color:#fff6df; opacity:0;
+  text-shadow:0 0 .35vh #ffdf9a, 0 0 1.1vh #ffb347, 0 0 2.6vh rgba(255,120,40,.9), 0 0 5vh rgba(255,60,30,.7); }
+#introSign { position:absolute; inset:0; will-change:transform; }
+/* the sign goes up behind the top curtain: this cuts the top curtain's own shape out of it */
+#introBehind { -webkit-mask:url("/theme/intro-valance?t=default") center top / 100% 23.7vh no-repeat, linear-gradient(#000, #000); -webkit-mask-composite:xor;
+  mask:url("/theme/intro-valance?t=default") center top / 100% 23.7vh no-repeat, linear-gradient(#000, #000); mask-composite:exclude; }
+#introValance { bottom:auto; height:23.7vh; background:url("/theme/intro-valance?t=default") center top / 100% 100% no-repeat; }
+#introLight { width:100%; height:100%; mix-blend-mode:multiply; }
+#introBlack { background:#000; }
+/* The studio's name in the dark, before the music: the same picture twice, "vaguely" and "technical." (see studioName) */
+#introStudio { opacity:0; }
+#introStudio::before, #introStudio::after { content:""; position:absolute; left:50%; top:50%; width:min(50vw, 89vh); height:min(5.71vw, 10.16vh); margin:max(-2.86vw, -5.08vh) 0 0 max(-25vw, -44.5vh); background:url("/screen/studio.png") center / 100% 100% no-repeat; }
+#introStudio::before { clip-path:inset(0 53% 0 0); }
+#introStudio::after { clip-path:inset(0 var(--hide, 53%) 0 47%); }
+#introHint { inset:auto 0 7vh 0; text-align:center; font-size:3.2vh; font-weight:600; color:rgba(255,226,170,.9); display:none;
+  animation:breathMsg 3.4s ease-in-out infinite; }
+#curtainUp.ask #introHint { display:block; }

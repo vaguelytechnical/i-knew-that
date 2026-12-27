@@ -1,0 +1,218 @@
+{
+  "title": "Family Quiz Night",
+  "description": "Written for I Knew That!",
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "questions": [
+    {
+      "question": "How many days are there in a leap year?",
+      "answers": [
+        "366",
+        "365",
+        "364",
+        "367"
+      ],
+      "correct": "A",
+      "fact": "The extra day is 29 February."
+    },
+    {
+      "question": "What is the largest planet in our solar system?",
+      "answers": [
+        "Jupiter",
+        "Saturn",
+        "Neptune",
+        "Earth"
+      ],
+      "correct": "A",
+      "fact": "More than 1,300 Earths would fit inside Jupiter."
+    },
+    {
+      "question": "How many sides does a hexagon have?",
+      "answers": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "correct": "A",
+      "fact": "Bees build their honeycomb out of hexagons."
+    },
+    {
+      "question": "Which animal is known as the 'ship of the desert'?",
+      "answers": [
+        "Camel",
+        "Horse",
+        "Elephant",
+        "Donkey"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the capital city of Australia?",
+      "answers": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Perth"
+      ],
+      "correct": "A",
+      "fact": "Canberra was built to be the capital, as a compromise between Sydney and Melbourne."
+    },
+    {
+      "question": "Which detective lived at 221B Baker Street?",
+      "answers": [
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Miss Marple",
+        "Inspector Morse"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "How many players does each side have on the pitch at the start of a football match?",
+      "answers": [
+        "11",
+        "10",
+        "9",
+        "12"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "At what temperature does water freeze, in degrees Celsius?",
+      "answers": [
+        "0",
+        "32",
+        "100",
+        "-10"
+      ],
+      "correct": "A",
+      "fact": "32 is the freezing point in degrees Fahrenheit."
+    },
+    {
+      "question": "In the fairy tale, what does Jack swap for magic beans?",
+      "answers": [
+        "A cow",
+        "A goat",
+        "A pig",
+        "A horse"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which gas do plants take in from the air to make their food?",
+      "answers": [
+        "Carbon dioxide",
+        "Oxygen",
+        "Nitrogen",
+        "Helium"
+      ],
+      "correct": "A",
+      "fact": "They give out oxygen as they do it."
+    },
+    {
+      "question": "What colour do you get by mixing blue and yellow paint?",
+      "answers": [
+        "Green",
+        "Purple",
+        "Orange",
+        "Brown"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the longest river in the UK?",
+      "answers": [
+        "The Severn",
+        "The Thames",
+        "The Trent",
+        "The Wye"
+      ],
+      "correct": "A",
+      "fact": "The Severn rises in Wales and flows into the Bristol Channel."
+    },
+    {
+      "question": "How many strings does a violin have?",
+      "answers": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "answers": [
+        "Mars",
+        "Venus",
+        "Mercury",
+        "Jupiter"
+      ],
+      "correct": "A",
+      "fact": "Its red colour comes from iron oxide, or rust, in its dust."
+    },
+    {
+      "question": "What is the hardest natural substance?",
+      "answers": [
+        "Diamond",
+        "Gold",
+        "Iron",
+        "Quartz"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Who painted the Mona Lisa?",
+      "answers": [
+        "Leonardo da Vinci",
+        "Michelangelo",
+        "Vincent van Gogh",
+        "Pablo Picasso"
+      ],
+      "correct": "A",
+      "fact": "It hangs in the Louvre in Paris."
+    },
+    {
+      "question": "What is a baby kangaroo called?",
+      "answers": [
+        "A joey",
+        "A kid",
+        "A cub",
+        "A pup"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "How many minutes are there in three hours?",
+      "answers": [
+        "180",
+        "120",
+        "160",
+        "200"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which of these is the shortest length?",
+      "answers": [
+        "A millimetre",
+        "A centimetre",
+        "A metre",
+        "A kilometre"
+      ],
+      "correct": "A",
+      "fact": "There are 10 millimetres in a centimetre."
+    },
+    {
+      "question": "In which country are the Pyramids of Giza?",
+      "answers": [
+        "Egypt",
+        "Mexico",
+        "Peru",
+        "Sudan"
+      ],
+      "correct": "A"
+    }
+  ]
+}

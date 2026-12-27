@@ -1,0 +1,211 @@
+{
+  "title": "Around the World",
+  "description": "Written for I Knew That!",
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "questions": [
+    {
+      "question": "Which is the largest ocean on Earth?",
+      "answers": [
+        "The Pacific",
+        "The Atlantic",
+        "The Indian",
+        "The Arctic"
+      ],
+      "correct": "A",
+      "fact": "The Pacific covers about a third of the Earth's surface."
+    },
+    {
+      "question": "Mount Everest is on the border between Nepal and which other country?",
+      "answers": [
+        "China",
+        "India",
+        "Bhutan",
+        "Pakistan"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the capital of Canada?",
+      "answers": [
+        "Ottawa",
+        "Toronto",
+        "Vancouver",
+        "Montreal"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which is the largest country in the world by area?",
+      "answers": [
+        "Russia",
+        "Canada",
+        "China",
+        "The United States"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which river flows through Paris?",
+      "answers": [
+        "The Seine",
+        "The Thames",
+        "The Danube",
+        "The Rhine"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which desert covers much of North Africa?",
+      "answers": [
+        "The Sahara",
+        "The Gobi",
+        "The Kalahari",
+        "The Atacama"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "How many continents are there?",
+      "answers": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ],
+      "correct": "A",
+      "fact": "Africa, Antarctica, Asia, Australia (Oceania), Europe, North America and South America."
+    },
+    {
+      "question": "Which country is shaped like a boot?",
+      "answers": [
+        "Italy",
+        "Greece",
+        "Spain",
+        "Portugal"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "answers": [
+        "Tokyo",
+        "Osaka",
+        "Kyoto",
+        "Beijing"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In which country is the city of Rio de Janeiro?",
+      "answers": [
+        "Brazil",
+        "Argentina",
+        "Portugal",
+        "Mexico"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "The Great Barrier Reef lies off the coast of which country?",
+      "answers": [
+        "Australia",
+        "New Zealand",
+        "Indonesia",
+        "Fiji"
+      ],
+      "correct": "A",
+      "fact": "It's the largest coral reef system in the world."
+    },
+    {
+      "question": "What is the capital of Spain?",
+      "answers": [
+        "Madrid",
+        "Barcelona",
+        "Seville",
+        "Lisbon"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the longest river in Africa?",
+      "answers": [
+        "The Nile",
+        "The Congo",
+        "The Niger",
+        "The Zambezi"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which mountain range runs down the west side of South America?",
+      "answers": [
+        "The Andes",
+        "The Alps",
+        "The Rockies",
+        "The Himalayas"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which sea lies between Europe and Africa?",
+      "answers": [
+        "The Mediterranean",
+        "The Red Sea",
+        "The Black Sea",
+        "The Caspian Sea"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which US state is made up entirely of islands?",
+      "answers": [
+        "Hawaii",
+        "Florida",
+        "Alaska",
+        "California"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the capital of Scotland?",
+      "answers": [
+        "Edinburgh",
+        "Glasgow",
+        "Aberdeen",
+        "Dundee"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "What is the capital of Iceland?",
+      "answers": [
+        "Reykjavik",
+        "Oslo",
+        "Helsinki",
+        "Copenhagen"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "In which country is the Taj Mahal?",
+      "answers": [
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Nepal"
+      ],
+      "correct": "A"
+    },
+    {
+      "question": "Which imaginary line divides the Earth into northern and southern halves?",
+      "answers": [
+        "The Equator",
+        "The Tropic of Cancer",
+        "The Prime Meridian",
+        "The Arctic Circle"
+      ],
+      "correct": "A"
+    }
+  ]
+}

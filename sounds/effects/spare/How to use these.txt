@@ -1,0 +1,5 @@
+Spare sounds you can swap in.
+
+To use one: copy it into the effects folder (one folder up) and rename it right.mp3 (or wrong.mp3), in
+place of the old one. The game picks it up the next time "Start music" is pressed on the host panel
+(Settings), or after a restart.

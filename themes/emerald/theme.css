@@ -1,0 +1,12 @@
+/* I Knew That! theme: Emerald (an example)
+   Made by recolouring some of the default pictures. Every other picture comes from the default theme,
+   because it isn't in this folder. */
+:root { --neon:1; }   /* the neon logo (from the default theme) flickers now and then */
+:root {
+  --night:#073323;   /* dark text on light boxes */
+  --deep:#03140d;    /* behind the background picture */
+  --lav:#9fe8c8;     /* soft text: scores, labels */
+}
+/* Any style can be changed here too. For example, the pause screen's tint: */
+#pause { background:radial-gradient(ellipse 70% 60% at 50% 30%, rgba(20,160,110,.45), transparent 70%), rgba(3,22,14,.94); }
+#loading { background:rgba(3,22,14,.85); }

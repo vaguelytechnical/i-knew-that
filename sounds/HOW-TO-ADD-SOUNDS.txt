@@ -1,0 +1,77 @@
+HOW TO ADD SOUNDS
+=================
+Every sound is optional. Anything missing uses the game's own beeps (or silence, for music).
+
+MUSIC (the music folder)
+  music/lobby.opus         Plays in the lobby, and for the curtain-up opening: the curtain rises 12 seconds
+                           in, so music with a big moment at 12 seconds works best.
+  music/quiz/              Quiz music: as many tracks as you like. Each quiz picks one at random (never the
+                           same as the quiz before) and loops it until the quiz ends.
+  music/bomb.opus          Loops through Pass the Bomb. Also plays while a player who buzzed in picks their answer
+                           (Classic), and during Button Mash.
+  music/leaderboard.opus   Plays on the leaderboard between questions, with disco lights flashing on the beat
+                           (starts from the top each time).
+  music/final.opus         Plays on the final scores, with spotlights and disco lights on the beat.
+  music/beats.txt          The tempo of those two, so the disco lights stay on the beat. If you swap one
+                           for another track, change its line there.
+  music/answering.opus     Plays while the buzzers are open, when there's no countdown music for the answer
+                           time (starts from the top each question).
+  music/countdown/         Countdown music, in folders by length: "10 seconds", "20 seconds", "30 seconds"
+                           (any folder named with a number works, such as "15 seconds"). When the buzzers
+                           open, a random track from the folder matching the answer time plays, lined up so
+                           its ending lands exactly as the timer hits zero. No folder for that time? The
+                           nearest longer one is used, joined part-way through. In Classic mode the music
+                           stops when someone buzzes in.
+
+SOUND EFFECTS (the effects folder)
+  effects/right.mp3        Each right answer.
+  effects/wrong.mp3        Each wrong answer.
+  effects/tick.opus        Ticks while a bomb is lit in Pass the Bomb (speeds up as the fuse burns down). It
+                           loops, so a short, even recording works best. Only the audience display plays it,
+                           so it can be Opus.
+  effects/explode.mp3      The bomb going off.
+  effects/spare/           Other right and wrong sounds to swap in (see the note there).
+
+BUZZER SOUNDS (the buzzers folder)
+  Any names, such as "Air horn.mp3". Each player gets a different one when they join, and the host can
+  change it. They play when a player presses their red buzzer (to join, in the lobby, and to buzz in).
+
+FILE TYPES
+  Music: Opus (.opus) is best: much smaller than an MP3 that sounds as good. MP3, .ogg, .m4a,
+  .wav and .flac work too, but a .wav is ten times the size of an MP3: on the quiz stick everything
+  is loaded into the PC's memory, so big files slow it down. To make an Opus file, use Audacity
+  (File > Export > Export Audio, type Opus) or any converter.
+  Sound effects (apart from the tick) and buzzer sounds: keep them as .mp3. Phones play these too, and
+  some phones can't play Opus.
+  The file name matters (lobby, bomb, right...), not its type. If a folder has two versions (lobby.wav and
+  lobby.opus), the newest file is used.
+
+CREDITS (credits.txt in this folder)
+  Music by Kevin MacLeod (incompetech.com), and anything else licensed "CC BY", must be credited. Each line
+  of credits.txt that doesn't start with # shows in the small print on the lobby (8 lines at most). When
+  you add or remove music, change the credits to match: the music that comes with the game is credited
+  there already. Everything that comes with the game is listed in CREDITS.md in the game folder.
+
+After adding files, press "Start music" on the host panel (Settings) to load them.
+
+THE ANNOUNCER (the announcer folder)
+  Lines for the voice that calls the big moments. Each file is <moment>-<number>, such as lead-new-1.opus. Add
+  more with the next number; one is picked at random. A moment with no file stays silent. The moments:
+  welcome, ready (start screen), fingers (first question), last-question, tiebreaker, tiebreaker-won,
+  steal, bomb-start, bomb-boom, last-bomb
+  The countdown before the buzzers unlock: hands-off, early (someone pressed too soon), early-out (three times)
+  After a question: right, steal-right, one-right, some-right, everyone-right, nobody-right
+  Between quizzes: cover, cover-join (new players may join), cover-back (joining has stopped)
+  resume (after a pause), score-up and score-down (the host changed a score), unplugged and plugged (a set of buzzers)
+  Joining: join-first, join, join-busy, join-full, join-nudge, join-phones
+  Handing out a preset's buzzers: choose, choose-next, choose-done
+  Game modes: mode-classic, mode-everyone (Buzz If You Know), mode-fastest, mode-bomb
+  Mini games: mini-games, mini-<game> and rules-<game> (tensec, reaction, mash, memory), again, mini-nobody,
+  tensec-close, tensec-far, reaction-early, reaction-win, mash-win, memory-win, memory-lose
+  The full screen rules: rules-start, rules-end, rule-buzz, rule-first, rule-steal, rule-everyone, rule-points,
+  rule-fastest, rule-quick, rule-bomb, rule-pass, rule-fuse, rule-teams, rule-tiebreak (some say the points: if you
+  change the scoring in the program, change these too)
+  Leaderboard: scores (as it opens), lead-first, lead-new, lead-still, up, up-lots, down, close, tie, tie-three,
+  tie-everyone, best, nobody, same
+  Final scores: final (as it opens), third, third-shared, second, second-shared, winner, winner-team,
+  congratulations, joint-winners, by-a-mile, so-close, first-win, won-again, applause, nobody-scored, goodbye

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I Knew That!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The audience display. Each part has its own script in this folder (they run in this order); see the top of each file. -->
+<link rel="stylesheet" href="/screen/screen.css">
+<!-- the theme's own tweaks (colours, fonts, sizes): themes/<theme>/theme.css -->
+<link id="themeCss" rel="stylesheet" href="/theme/theme.css">
+<link rel="stylesheet" href="/screen/curtains.css">
+</head>
+<body>
+<canvas id="sway" aria-hidden="true"></canvas>
+<div id="fx" aria-hidden="true"></div>
+<div id="disco" aria-hidden="true"><div class="spot s1"></div><div class="spot s2"></div><div class="spot s3"></div><div class="lamp l1"></div><div class="lamp l2"></div><div class="lamp l3"></div><div class="lamp l4"></div><div class="lamp l5"></div><div class="lamp l6"></div><div class="lamp l7"></div><div class="lamp l8"></div><div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div><div class="ray r4"></div></div>
+<div id="conn"></div>
+<div id="soundBanner">Sound is off: click anywhere on this screen to turn it on</div>
+
+<div id="lobby" class="screen">
+  <div id="version"></div>
+  <h1 class="logo">I Knew That!</h1><!-- the logo picture: themes/<theme>/logo -->
+  <div class="join" id="lobbyJoin">Press your <b>red buzzer</b> to join</div>
+  <div id="lobbySeats" class="seats"></div>
+  <div id="lobbyMsg" class="breath"></div>
+  <div id="lobbyWhat"></div>
+  <div id="lobbyCredit" class="qcredit"></div>
+  <div id="lobbyStats"></div>
+  <div id="lobbyStatus"></div>
+  <div id="lobbyHall"></div>
+  <div id="padBox"><div class="t">Play on your phone</div><div id="padQr"></div><div class="s" id="padSub">Scan to use your phone as a buzzer</div><div class="w" id="padWifi">Your phone must be on the same Wi-Fi as this PC</div></div>
+  <div class="hint"><span id="clickHint">Click once for full screen and sound.<br></span><span class="cred" id="credits"></span></div>
+</div>
+
+<div id="intro" class="screen">
+  <div id="introTags"></div>
+  <h1 class="ititle" id="introTitle"></h1>
+  <div class="irules" id="introRules"></div>
+  <div id="introSeats" class="seats"></div>
+  <div class="ijoin" id="introJoin">Just arrived? Press your <b>red buzzer</b> now to join!</div>
+  <div id="introInfo"></div>
+  <div id="introCredit" class="qcredit"></div>
+  <div class="getready">Get ready...</div>
+</div>
+
+<div id="scores" class="screen">
+  <div class="sbmsg" id="sbMsg"></div>
+  <h2 class="bigtitle">Scores so far</h2>
+  <div class="bigsub" id="sbSub"></div>
+  <div id="board"></div>
+</div>
+
+<div id="tiebreak" class="screen">
+  <h1 class="ititle">Tie-breaker!</h1>
+  <div class="irules" id="tbText"></div>
+  <div id="tbSeats"></div>
+  <div class="irules">Sudden death: the first to buzz in with <b>red</b> and get it right wins.<br>Get it wrong and the other player gets a go.</div>
+  <div class="getready">Get ready...</div>
+</div>
+
+<div id="game" class="screen">
+  <div class="top"><span class="num" id="qnum"></span><span id="qcat"></span><span id="qCredit"></span><span class="tags"><span id="qdiff"></span><span class="tag" id="qmode"></span></span></div>
+  <div id="qpanel"><span id="qtext"></span></div>
+  <div class="mid">
+    <div id="mediaBox"></div>
+    <div id="answers"></div>
+    <div class="side">
+      <div id="bombBox"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="bombG" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#707082"/><stop offset=".45" stop-color="#26262f"/><stop offset="1" stop-color="#0a0a0f"/></radialGradient></defs><circle cx="45" cy="60" r="33" fill="url(#bombG)"/><rect x="50" y="20" width="17" height="14" rx="3" transform="rotate(38 58 27)" fill="#3d3d48"/><path d="M63 22 Q70 8 83 11" stroke="#d2a86a" stroke-width="3.5" fill="none" stroke-linecap="round"/><g class="spark"><circle cx="84" cy="10" r="7" fill="#ffb300"/><circle cx="84" cy="10" r="3.5" fill="#fff8d0"/></g><ellipse cx="33" cy="46" rx="9" ry="6" fill="#fff" opacity=".22"/></svg></div>
+      <div class="dial" id="dial"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="bar" id="dialBar" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-dasharray="276.46" stroke-dashoffset="0"/></svg><div class="n" id="tnum"></div></div>
+      <div id="status"></div>
+      <div id="ff"></div>
+    </div>
+  </div>
+  <div id="teamBar"></div>
+  <div id="seats"></div>
+</div>
+
+<div id="final" class="screen">
+  <div class="beam"></div>
+  <h2>Final scores</h2>
+  <div id="stand"></div>
+  <div id="rest"></div>
+</div>
+
+<div id="cover" class="screen">
+  <div class="logo small" aria-hidden="true"></div>
+  <h1 class="ctitle">Next quiz coming up...</h1>
+  <div class="csub" id="coverSub"></div>
+  <div id="coverStats"></div>
+  <div class="clast" id="coverLast"></div>
+</div>
+
+<div id="rules" class="screen">
+  <div id="rulesTags"></div>
+  <h1 class="rtitle" id="rulesTitle">How to play</h1>
+  <div id="rulesBody"></div>
+  <div class="getready">Get ready...</div>
+</div>
+
+<div id="mini" class="screen">
+  <div class="beam"></div>
+  <h2 id="miniTitle"></h2>
+  <div class="msub" id="miniSub"></div>
+  <div id="miniBig"></div>
+  <div id="miniPads"><div class="mpad c0"></div><div class="mpad c1"></div><div class="mpad c2"></div><div class="mpad c3"></div></div>
+  <div id="memBar"><i></i></div>
+  <div id="miniBars"></div>
+  <div id="miniSeats"></div>
+  <div id="miniStand"></div>
+  <div id="miniRest"></div>
+</div>
+
+<div id="boom"><div class="bt">BOOM!</div></div>
+<div id="buzzIn" aria-live="assertive"><div class="bi"><div class="bn" id="buzzName"></div><div class="bs">buzzed in!</div></div></div>
+<div id="early" aria-live="assertive"><div class="bi"><div class="bn" id="earlyName"></div><div class="bs" id="earlySub"></div></div></div>
+<div id="loading"><div class="dome"></div>Picking your questions…</div>
+<div id="claimShow" aria-live="assertive">
+  <div><div class="ct">Pick up any free buzzer</div><div class="cn" id="claimName"></div>
+    <div class="cs"><i></i>press your red buzzer</div><div class="cp" id="claimProg"></div></div>
+  <div class="cok" id="claimOk"><b id="claimOkName"></b><span id="claimOkSub">That buzzer is yours!</span></div>
+</div>
+<div id="curtainUp" aria-hidden="true">
+  <div id="introCurtain"><div id="introLogo"></div></div>
+  <div id="introValance"></div>
+  <canvas id="introLight" width="960" height="540"></canvas>
+  <div id="introBehind"><div id="introSign"><div id="introNeon"></div><div id="introStrap">The Big Buzzer Quiz</div></div></div>
+  <div id="introBlack"></div>
+  <div id="introStudio"></div>
+  <div id="introHint">Click to start the show</div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="pause"><div class="picon" role="img" aria-label="Paused"></div><h2>Paused</h2><div class="psub">Back in a moment!</div><div class="phead" id="pHead"></div><div id="pScores"></div></div>
+
+<script src="/screen/basics.js"></script>
+<script src="/screen/connection.js"></script>
+<script src="/screen/theme.js"></script>
+<script src="/screen/sound-effects.js"></script>
+<script src="/screen/lobby.js"></script>
+<script src="/screen/neon.js"></script>
+<script src="/screen/start-screen.js"></script>
+<script src="/screen/questions.js"></script>
+<script src="/screen/leaderboard.js"></script>
+<script src="/screen/podium.js"></script>
+<script src="/screen/cover.js"></script>
+<script src="/screen/mini-games.js"></script>
+<script src="/screen/music.js"></script>
+<script src="/screen/curtains.js"></script>
+<script src="/screen/disco.js"></script>
+<script src="/screen/announcer.js"></script>
+<script src="/screen/start.js"></script>
+</body>
+</html>

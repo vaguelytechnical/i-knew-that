@@ -1,0 +1,5 @@
+#!/bin/sh
+# I Knew That! stick: write the hardware report (buzz-quiz/data/buzz-report.txt on the stick)
+# 1.5 and 5 minutes after start-up. The save service copies it to the stick.
+( sleep 90; /etc/buzz-quiz/report; sleep 210; /etc/buzz-quiz/report ) </dev/null >/dev/null 2>&1 &
+exit 0

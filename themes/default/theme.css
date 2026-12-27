@@ -1,0 +1,32 @@
+/* I Knew That! theme: Default (the red theatre: velvet curtains and gold)
+   This file is loaded after the audience display's own styles, so anything here wins.
+   A theme folder only needs the files it changes: anything missing comes from the default theme.
+
+   Colours used for text and for things drawn by the game itself
+   (the timer ring, the equaliser bars, team colours, confetti glow): */
+:root {
+  --night:#3a0810;   /* dark text on light boxes (question panel, white tags, QR card) */
+  --deep:#140205;    /* shown behind the background picture while it loads */
+  --lav:#ecc98c;     /* soft text: scores, labels, small print */
+  --ink:#ffffff;     /* main text */
+  --red:#ff2a2a;     /* "red buzzer" text, timer when time is nearly up */
+  --blue:#1f8bff; --orange:#ff8a00; --green:#2ecc40; --yellow:#ffd60a;   /* answer colours (glows, timer) */
+  --pink:#ff6bd6; --teal:#2ee6d6; --purple:#a77bff; --lime:#b6ff3b;     /* team colours */
+  --lav-rgb:236,201,140; --deep-rgb:20,2,5; --glow-rgb:190,30,45;       /* --lav, --deep and the pause screen's glow as r,g,b */
+}
+
+/* The curtains sway gently, as if there's a breeze behind them (0 to keep them still, 2 for twice as much) */
+:root { --curtain-sway:1; }
+
+/* The logo is a neon sign, so a letter flickers every now and then (0 to stop it) */
+:root { --neon:1; }
+
+/* Fonts. To use your own, put the font file in this folder and add for example:
+   @font-face { font-family:'My Font'; src:url(my-font.woff2); }
+   :root { --display:'My Font'; }
+   --display is the big chunky font (titles, names, answers); --body is everything else. */
+
+/* Box pictures stretch like "9-slice" images: the corners keep their shape and the middle stretches.
+   If your pictures have bigger or smaller corners than the default ones, change these numbers
+   (see HOW-TO-MAKE-A-THEME.txt). For example, for a question panel with bigger corners:
+   :root { --sl-panel:260; --bw-panel:12vh; } */

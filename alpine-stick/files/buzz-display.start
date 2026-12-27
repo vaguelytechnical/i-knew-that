@@ -1,0 +1,9 @@
+#!/bin/sh
+# I Knew That! stick: the driver for MacroSilicon USB-to-HDMI/VGA adapters (ABLEWE and similar,
+# USB IDs 345f:9132, 345f:9133, 345f:9135, 534d:6021, 534d:0821). It's on the stick in drivers/,
+# built for this exact kernel. Loaded before the projector opens; adapters plugged in later work too.
+KO="/media/buzz/drivers/ms91xx-$(uname -r).ko"
+[ -f "$KO" ] || exit 0
+grep -q '^ms91xx ' /proc/modules && exit 0
+insmod "$KO" 2>/dev/null || echo "The USB display adapter driver didn't load (see dmesg)." >&2
+exit 0

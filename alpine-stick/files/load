@@ -1,0 +1,16 @@
+#!/bin/sh
+# I Knew That! stick: copies the game from the stick into memory when the PC starts (the game then runs
+# from memory, and /etc/buzz-quiz/save copies changes back). Run by the buzz-quiz service.
+. /etc/buzz-quiz/buzz.conf
+[ -f "$GAME/.loaded-ok" ] && exit 0
+if [ ! -f "$MEDIA/buzz-quiz/server.js" ]; then
+  echo "The game isn't on the stick ($MEDIA/buzz-quiz)." >&2
+  exit 1
+fi
+rm -rf "$GAME"
+mkdir -p "$GAME"
+cp -a "$MEDIA/buzz-quiz/." "$GAME/" || { echo "Copying the game into memory failed." >&2; rm -rf "$GAME"; exit 1; }
+mkdir -p "$GAME/data"
+chown -R buzz:buzz "$GAME"
+touch "$GAME/.loaded-ok"           # the save script only saves a complete copy
+touch /run/buzz-saved

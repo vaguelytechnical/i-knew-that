@@ -1,0 +1,72 @@
+HOW TO MAKE A QUIZ
+==================
+The easy way: use the QUIZ BUILDER on the host panel (the "Quiz builder" button at the top).
+It makes these files for you, with regular, picture and video or sound questions.
+
+You can also write the files by hand. Put .json files in this folder. They show up on the host
+panel under "Custom quiz" (within a few seconds - no restart needed). If a question has a
+mistake, it's skipped and the host panel says which one.
+
+Simplest format (correct answer + wrong answers; the game shuffles the order):
+
+{
+  "title": "Family Quiz",
+  "questions": [
+    { "question": "What colour is the sky?", "correct": "Blue", "wrong": ["Green", "Red", "Purple"] },
+    { "question": "Is a tomato a fruit?",     "correct": "Yes",  "wrong": ["No"] }
+  ]
+}
+
+Or list the answers and say which is right, by letter (A-D), number (0 = first) or the text itself
+- handy when copying from a printed quiz:
+
+    { "question": "Which band released 'The Joshua Tree'?",
+      "answers": ["Depeche Mode", "The Police", "R.E.M.", "U2"], "correct": "D",
+      "fact": "It won the Grammy for Album of the Year." }
+
+Picture, video and sound questions: put the file in this folder (the builder uses the "media"
+folder) and name it in the question:
+
+    { "question": "Which landmark is this?", "picture": "media/eiffel.jpg",
+      "answers": ["Eiffel Tower", "Big Ben", "Leaning Tower of Pisa"], "correct": "A" }
+
+    { "question": "Which film is this from?", "video": "media/clip.mp4", "start": 12, "end": 20,
+      "answers": ["Toy Story", "Frozen", "Cars", "Up"], "correct": 1 }
+
+  - "video" also takes sound files (MP3, M4A, WAV). "start" and "end" (seconds) are optional.
+  - Pictures: JPG, PNG, GIF, WEBP. Videos: MP4 works best (WEBM and MOV too).
+
+CATEGORIES: each folder in here is a category (Music, TV, Picture Quizzes ...). The host panel has a
+category list above the quizzes. Move a quiz file into a folder to change its category, or make a
+new folder for a new category. Quizzes left loose in here are listed under "Other quizzes", which is
+where the quiz builder saves new ones.
+
+A quiz in its own folder (tidiest for picture quizzes): put the quiz's .json file in a folder with
+its pictures and clips beside it, then just use the file names. The folder can sit in a category:
+
+    quizzes/Picture Quizzes/Guess The Cereal/Guess The Cereal.json
+    quizzes/Picture Quizzes/Guess The Cereal/01.webp ...
+
+    { "question": "Which cereal is this?", "picture": "01.webp", ... }
+
+  - The quiz builder can open and change these. Pictures you add to one go in its folder.
+  - Deleting one in the builder moves its whole folder to "deleted".
+  - Folders called "media" and "deleted" are not categories. Folders go two deep at most.
+
+Rules:
+  - 2 to 4 answers per question (2 = true/false style; players use blue and orange).
+  - "fact" is optional: the host sees it after the reveal, to read out.
+
+Optional settings at the top of the file:
+  "description": "A note for you (not shown to players)",
+  "credit": "Example Quizzes"           Who wrote the questions (or took the pictures). It's shown with the
+  "creditUrl": "https://example.com/"       quiz on the audience display and the host panel, and in the small
+                                          print on the lobby; pictures get a small "© ..." mark. Use it for
+                                          any quiz made from someone else's questions or pictures, with
+                                          the address of the page they came from. The quiz builder has
+                                          both boxes too.
+  "shuffleQuestions": false   (true = random order; false = the order in the file)
+  "shuffleAnswers": true      (false = keep answers in the order you wrote them)
+
+The "Questions" number on the tablet decides how many to play; if it's less than the
+quiz has, a random selection is used (still in file order unless shuffleQuestions is true).

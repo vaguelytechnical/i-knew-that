@@ -1,0 +1,228 @@
+{
+  "title": "Gardening Quiz",
+  "description": "Written for I Knew That!",
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "questions": [
+    {
+      "question": "What does RHS stand for?",
+      "answers": [
+        "Royal Horticultural Society",
+        "Royal Herbaceous Society",
+        "Royal Hedgerow Society",
+        "Royal Home Gardens Society"
+      ],
+      "correct": "A",
+      "fact": "The RHS runs the Chelsea Flower Show and gardens such as Wisley."
+    },
+    {
+      "question": "In whose grounds is the Chelsea Flower Show held?",
+      "answers": [
+        "The Royal Hospital Chelsea",
+        "Hyde Park",
+        "Kew Gardens",
+        "Battersea Park"
+      ],
+      "correct": "A",
+      "fact": "The Royal Hospital is home to the Chelsea Pensioners."
+    },
+    {
+      "question": "Kew Gardens is in which London borough?",
+      "answers": [
+        "Richmond upon Thames",
+        "Wandsworth",
+        "Hounslow",
+        "Kensington and Chelsea"
+      ],
+      "correct": "A",
+      "fact": "Its full name is the Royal Botanic Gardens, Kew."
+    },
+    {
+      "question": "What is the art of clipping hedges and shrubs into shapes called?",
+      "answers": [
+        "Topiary",
+        "Espalier",
+        "Bonsai",
+        "Pleaching"
+      ],
+      "correct": "A",
+      "fact": "Box and yew are favourite plants for topiary."
+    },
+    {
+      "question": "What are plants that grow, flower and die in a single year called?",
+      "answers": [
+        "Annuals",
+        "Perennials",
+        "Biennials",
+        "Evergreens"
+      ],
+      "correct": "A",
+      "fact": "Sweet peas and sunflowers are popular annuals."
+    },
+    {
+      "question": "Plants that grow leaves in their first year, flower in their second, then die, are called what?",
+      "answers": [
+        "Biennials",
+        "Annuals",
+        "Perennials",
+        "Bulbs"
+      ],
+      "correct": "A",
+      "fact": "Foxgloves and wallflowers are biennials."
+    },
+    {
+      "question": "What is deadheading?",
+      "answers": [
+        "Removing faded flowers",
+        "Cutting a plant back to the ground",
+        "Felling dead trees",
+        "Pulling weeds up by the root"
+      ],
+      "correct": "A",
+      "fact": "Deadheading stops a plant setting seed, so it keeps flowering for longer."
+    },
+    {
+      "question": "What is a dibber used for?",
+      "answers": [
+        "Making holes for seeds and seedlings",
+        "Trimming hedges",
+        "Testing soil",
+        "Raking leaves"
+      ],
+      "correct": "A",
+      "fact": "A dibber is a pointed stick, often made from an old spade handle."
+    },
+    {
+      "question": "Which of these plants needs acidic (ericaceous) soil?",
+      "answers": [
+        "Rhododendron",
+        "Lavender",
+        "Lilac",
+        "Rosemary"
+      ],
+      "correct": "A",
+      "fact": "Azaleas and camellias also need acidic, ericaceous compost."
+    },
+    {
+      "question": "Which garden visitors leave a silvery trail behind them?",
+      "answers": [
+        "Slugs and snails",
+        "Aphids",
+        "Vine weevils",
+        "Caterpillars"
+      ],
+      "correct": "A",
+      "fact": "The trail is the slime they glide along on."
+    },
+    {
+      "question": "Gardeners welcome ladybirds because they eat which pest?",
+      "answers": [
+        "Aphids",
+        "Slugs",
+        "Snails",
+        "Woodlice"
+      ],
+      "correct": "A",
+      "fact": "Ladybird larvae eat even more aphids than the adults do."
+    },
+    {
+      "question": "What is a cold frame?",
+      "answers": [
+        "A low glass or plastic box that shelters young plants",
+        "A freezer for storing seeds",
+        "A metal arch for climbing plants",
+        "A frost-proof water butt"
+      ],
+      "correct": "A",
+      "fact": "Gardeners use one to harden off seedlings before planting them out."
+    },
+    {
+      "question": "What is pricking out?",
+      "answers": [
+        "Moving seedlings into their own pots or spaces",
+        "Taking the thorns off roses",
+        "Pinching out side shoots",
+        "Loosening soil with a fork"
+      ],
+      "correct": "A",
+      "fact": "Seedlings are usually pricked out once they have their first true leaves."
+    },
+    {
+      "question": "Why are potatoes 'earthed up' as they grow?",
+      "answers": [
+        "To stop the tubers turning green",
+        "To keep birds off them",
+        "To make them flower sooner",
+        "To stop them climbing"
+      ],
+      "correct": "A",
+      "fact": "Green potatoes contain solanine, which can make you ill."
+    },
+    {
+      "question": "What is a small plot of land that people rent to grow their own fruit and vegetables called?",
+      "answers": [
+        "An allotment",
+        "A paddock",
+        "An orchard",
+        "A spinney"
+      ],
+      "correct": "A",
+      "fact": "Allotments are usually rented from the local council."
+    },
+    {
+      "question": "Gardeners' World was first shown on BBC television in which year?",
+      "answers": [
+        "1968",
+        "1958",
+        "1978",
+        "1988"
+      ],
+      "correct": "A",
+      "fact": "It is one of the longest-running gardening programmes in the world."
+    },
+    {
+      "question": "Which presenter of Gardeners' World films at his own garden, Longmeadow?",
+      "answers": [
+        "Monty Don",
+        "Alan Titchmarsh",
+        "Geoff Hamilton",
+        "Charlie Dimmock"
+      ],
+      "correct": "A",
+      "fact": "Monty Don has been the programme's main presenter since 2003, apart from a break from 2008 to 2011."
+    },
+    {
+      "question": "Which 18th-century landscape gardener was nicknamed 'Capability'?",
+      "answers": [
+        "Lancelot Brown",
+        "Humphry Repton",
+        "Joseph Paxton",
+        "Gertrude Jekyll"
+      ],
+      "correct": "A",
+      "fact": "He was said to tell clients their land had 'capability' for improvement."
+    },
+    {
+      "question": "Sissinghurst Castle Garden in Kent was created by Vita Sackville-West and which husband?",
+      "answers": [
+        "Harold Nicolson",
+        "Christopher Lloyd",
+        "Edwin Lutyens",
+        "Leonard Woolf"
+      ],
+      "correct": "A",
+      "fact": "Its White Garden is one of the most famous garden rooms in Britain."
+    },
+    {
+      "question": "Which garden designer famously worked with the architect Edwin Lutyens?",
+      "answers": [
+        "Gertrude Jekyll",
+        "Vita Sackville-West",
+        "Beth Chatto",
+        "Capability Brown"
+      ],
+      "correct": "A",
+      "fact": "Jekyll designed hundreds of gardens and was known for her colourful planting."
+    }
+  ]
+}

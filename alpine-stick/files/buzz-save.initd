@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+# I Knew That! stick: saves changes to the game back to the stick every minute, and once more at shut-down
+# (after the game has stopped).
+description="Saves I Knew That! changes to the USB stick"
+supervisor=supervise-daemon
+command=/etc/buzz-quiz/save
+command_args="--loop"
+
+depend() {
+	need localmount
+	before buzz-quiz
+}
+
+stop_post() {
+	/etc/buzz-quiz/save
+}

@@ -1,0 +1,228 @@
+{
+  "title": "Flowers Quiz",
+  "description": "Written for I Knew That!",
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "questions": [
+    {
+      "question": "Which flower is the national flower of Wales?",
+      "answers": [
+        "Daffodil",
+        "Rose",
+        "Thistle",
+        "Shamrock"
+      ],
+      "correct": "A",
+      "fact": "Many people in Wales wear a daffodil on St David's Day, 1 March."
+    },
+    {
+      "question": "Which flower is the national flower of Scotland?",
+      "answers": [
+        "Thistle",
+        "Heather",
+        "Bluebell",
+        "Daffodil"
+      ],
+      "correct": "A",
+      "fact": "Legend says a Viking who trod on a thistle cried out and woke the sleeping Scots."
+    },
+    {
+      "question": "Which flower is worn to mark Remembrance Day?",
+      "answers": [
+        "Poppy",
+        "Carnation",
+        "Rose",
+        "Daisy"
+      ],
+      "correct": "A",
+      "fact": "Poppies grew on the battlefields of Flanders during the First World War."
+    },
+    {
+      "question": "Which flower's name comes from 'day's eye'?",
+      "answers": [
+        "Daisy",
+        "Marigold",
+        "Buttercup",
+        "Sunflower"
+      ],
+      "correct": "A",
+      "fact": "Daisies close at night and open again in the morning."
+    },
+    {
+      "question": "Which country was gripped by 'tulip mania' in the 1630s?",
+      "answers": [
+        "The Netherlands",
+        "Turkey",
+        "France",
+        "Belgium"
+      ],
+      "correct": "A",
+      "fact": "At its peak, a single rare tulip bulb could sell for more than a house."
+    },
+    {
+      "question": "Which flower shares its name with the coloured part of the eye?",
+      "answers": [
+        "Iris",
+        "Violet",
+        "Aster",
+        "Viola"
+      ],
+      "correct": "A",
+      "fact": "Iris was the Greek goddess of the rainbow."
+    },
+    {
+      "question": "Antirrhinum is the Latin name for which flower?",
+      "answers": [
+        "Snapdragon",
+        "Delphinium",
+        "Foxglove",
+        "Lupin"
+      ],
+      "correct": "A",
+      "fact": "Squeeze the sides of a snapdragon flower and it 'snaps' open like a mouth."
+    },
+    {
+      "question": "Which garden flower is the source of the heart drug digoxin?",
+      "answers": [
+        "Foxglove",
+        "Lupin",
+        "Hollyhock",
+        "Sweet pea"
+      ],
+      "correct": "A",
+      "fact": "Every part of the foxglove is poisonous."
+    },
+    {
+      "question": "Which shrub's flowers are usually blue in acidic soil and pink in alkaline soil?",
+      "answers": [
+        "Hydrangea",
+        "Lilac",
+        "Fuchsia",
+        "Camellia"
+      ],
+      "correct": "A",
+      "fact": "Aluminium in acidic soil is what turns hydrangeas blue."
+    },
+    {
+      "question": "What colour are forget-me-not flowers usually?",
+      "answers": [
+        "Blue",
+        "Red",
+        "Yellow",
+        "Orange"
+      ],
+      "correct": "A",
+      "fact": "Most have a small yellow or white eye in the centre."
+    },
+    {
+      "question": "Which flower appears on the Imperial Seal of Japan?",
+      "answers": [
+        "Chrysanthemum",
+        "Cherry blossom",
+        "Lotus",
+        "Peony"
+      ],
+      "correct": "A",
+      "fact": "Japan's monarchy is sometimes called the Chrysanthemum Throne."
+    },
+    {
+      "question": "What is the national flower of India?",
+      "answers": [
+        "Lotus",
+        "Marigold",
+        "Jasmine",
+        "Rose"
+      ],
+      "correct": "A",
+      "fact": "The lotus grows in muddy water yet blooms clean, a symbol of purity."
+    },
+    {
+      "question": "In which season do British bluebell woods flower?",
+      "answers": [
+        "Spring",
+        "Summer",
+        "Autumn",
+        "Winter"
+      ],
+      "correct": "A",
+      "fact": "Bluebells usually flower from April to May, and wild ones are protected by law."
+    },
+    {
+      "question": "Which flower is named after a youth in Greek myth who fell in love with his own reflection?",
+      "answers": [
+        "Narcissus",
+        "Hyacinth",
+        "Adonis",
+        "Iris"
+      ],
+      "correct": "A",
+      "fact": "Daffodils belong to the genus Narcissus."
+    },
+    {
+      "question": "Which part of a flower produces pollen?",
+      "answers": [
+        "Anther",
+        "Stigma",
+        "Ovary",
+        "Sepal"
+      ],
+      "correct": "A",
+      "fact": "The anther sits at the top of the stamen, the male part of the flower."
+    },
+    {
+      "question": "Which climbing plant is called 'old man's beard' in the wild?",
+      "answers": [
+        "Clematis",
+        "Honeysuckle",
+        "Wisteria",
+        "Jasmine"
+      ],
+      "correct": "A",
+      "fact": "The name comes from its fluffy, silvery seed heads. It is also called traveller's joy."
+    },
+    {
+      "question": "Which flower is the national floral emblem of Australia?",
+      "answers": [
+        "Golden wattle",
+        "Waratah",
+        "Kangaroo paw",
+        "Banksia"
+      ],
+      "correct": "A",
+      "fact": "Australia celebrates National Wattle Day on 1 September."
+    },
+    {
+      "question": "Victoria amazonica, named after Queen Victoria, is a giant what?",
+      "answers": [
+        "Water lily",
+        "Orchid",
+        "Sunflower",
+        "Rose"
+      ],
+      "correct": "A",
+      "fact": "Its huge floating leaves can be more than 2 metres across."
+    },
+    {
+      "question": "Which flower's name means 'little sword' in Latin?",
+      "answers": [
+        "Gladiolus",
+        "Iris",
+        "Delphinium",
+        "Lupin"
+      ],
+      "correct": "A",
+      "fact": "It comes from 'gladius', the Roman sword, after the shape of its leaves."
+    },
+    {
+      "question": "Galanthus is the Latin name for which early spring flower?",
+      "answers": [
+        "Snowdrop",
+        "Crocus",
+        "Bluebell",
+        "Primrose"
+      ],
+      "correct": "A",
+      "fact": "Galanthus means 'milk flower' in Greek."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+#!/bin/sh
+# I Knew That! stick: copies changes to the game (quizzes, settings, updates, sound choice) from memory back
+# to the stick. Runs every minute (buzz-save service), when the PC shuts down, and straight after an update.
+#   save          save now if anything changed
+#   save --loop   keep saving every minute
+. /etc/buzz-quiz/buzz.conf
+STAMP=/run/buzz-saved
+
+save() {
+  [ -f "$GAME/.loaded-ok" ] || return 0                                   # never save a half-loaded copy
+  if [ -f "$STAMP" ] && [ -z "$(find "$GAME" -newer "$STAMP" 2>/dev/null | head -n 1)" ]; then return 0; fi
+  touch "$STAMP.new"                     # changes made while saving get saved next time
+  mount -o remount,rw "$MEDIA" 2>/dev/null || { rm -f "$STAMP.new"; echo "Couldn't write to the stick." >&2; return 1; }
+  rsync -rt --modify-window=2 --delete --max-delete=1000 \
+    --exclude=/.loaded-ok --exclude=/data/update/ --exclude=/node_modules/ \
+    "$GAME/" "$MEDIA/buzz-quiz/"
+  result=$?
+  sync
+  mount -o remount,ro "$MEDIA" 2>/dev/null
+  if [ $result -eq 0 ]; then mv -f "$STAMP.new" "$STAMP"; else rm -f "$STAMP.new"; fi   # failed: try again next time
+  return $result
+}
+
+if [ "${1:-}" = --loop ]; then
+  while true; do sleep 60; save; done
+else
+  save
+fi

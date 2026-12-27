@@ -1,0 +1,4 @@
+#!/bin/sh
+# I Knew That! stick: keep the Wi-Fi going (see /etc/buzz-quiz/wifi-watch)
+/etc/buzz-quiz/wifi-watch </dev/null >/dev/null 2>&1 &
+exit 0

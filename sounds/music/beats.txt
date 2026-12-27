@@ -1,0 +1,5 @@
+# The tempo of the leaderboard and final scores music, so the disco lights flash on the beat.
+# One line each: beats per minute, then how many seconds into the track the first beat comes.
+# If you swap either track for another, change its line (if you don't know the first beat, put 0).
+leaderboard: 138 bpm, first beat 0.238
+final: 117 bpm, first beat 0.016

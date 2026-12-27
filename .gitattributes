@@ -1,0 +1,6 @@
+# Line endings: Windows files the Windows way, files for the Linux stick the Linux way
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+alpine-stick/files/** text=auto eol=lf
+alpine-stick/drivers/** text=auto eol=lf

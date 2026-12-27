@@ -1,0 +1,17 @@
+# Credits for the music and sounds in this folder.
+# Lines that don't start with # show in the small print at the bottom of the audience display's lobby
+# (as one paragraph, 8 lines at most). Lines starting with # are notes.
+#
+# Kevin MacLeod's music is free as long as he's credited. When you add more of his tracks, add each title in
+# quotes to the list below.
+Music by Kevin MacLeod (incompetech.com): "AcidJazz", "Airport Lounge", "Bossa Antigua", "Cool Vibes", "Deadly Roulette", "Hot Pursuit",
+"Loopster", "Opportunity Walks", "Shiny Tech", "Spy Glass", "Sweeter Vermouth", "Tech Live", "Whiskey on the Mississippi", "Who Likes to Party".
+Licensed under Creative Commons: By Attribution 4.0 (creativecommons.org/licenses/by/4.0).
+Lobby and countdown music made with Suno (suno.com).
+#
+# music/bomb is Kevin MacLeod's "Hot Pursuit", music/leaderboard is "Shiny Tech", music/final is "Who Likes to Party";
+# music/quiz has the other eleven.
+# The lobby and countdown music was made with Suno on a Pro plan, which gives commercial use rights.
+# Everything else that comes with the game needs no credit: it's public domain (CC0) or was made for I Knew That!
+# (the bomb's tick and explosion were made for it from scratch).
+# Where each sound came from is in CREDITS.md in the game folder.

@@ -1,0 +1,49 @@
+#!/bin/sh
+# I Knew That! stick: shows the projector screen full screen and keeps it there.
+# Runs when the stick signs itself in on the first screen (see /etc/profile.d/buzz-kiosk.sh).
+# Starts the sound system, waits for the game, then runs Cage (a full-screen-only display server) with
+# Chromium in kiosk mode. If Chromium closes (or the host panel's "Restart projector screen" closes it),
+# it opens again. Ctrl+Alt+F2 gives a text console for maintenance; Ctrl+Alt+F1 comes back.
+
+export XDG_RUNTIME_DIR=/run/buzz-runtime                 # made by the buzz-quiz service; the game uses it too
+export XDG_STATE_HOME=/opt/buzz-quiz/data/state          # sound output and volume, saved to the stick with the game
+export WLR_LIBINPUT_NO_DEVICES=1                         # start even with no keyboard or mouse plugged in
+URL="http://localhost/screen"
+PROFILE="$HOME/.config/buzz-projector"                  # the name the game uses to find and restart the projector
+LOG=/tmp/buzz-kiosk-log.txt
+log() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
+mkdir -p "$XDG_STATE_HOME" 2>/dev/null
+
+# A session bus and the sound system (PipeWire). Started once and kept running, even if this script
+# starts again (setsid keeps them going when the first screen's login restarts).
+export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+if ! pgrep -x dbus-daemon >/dev/null || [ ! -S "$XDG_RUNTIME_DIR/bus" ]; then
+  rm -f "$XDG_RUNTIME_DIR/bus"
+  setsid dbus-daemon --session --address="$DBUS_SESSION_BUS_ADDRESS" --nopidfile --nofork >> "$LOG" 2>&1 &
+  sleep 1
+fi
+pgrep -x pipewire >/dev/null || { setsid pipewire >> "$LOG" 2>&1 & sleep 1; }
+pgrep -x wireplumber >/dev/null || setsid wireplumber >> "$LOG" 2>&1 &
+pgrep -x pipewire-pulse >/dev/null || setsid pipewire-pulse >> "$LOG" 2>&1 &
+
+BROWSER=$(command -v chromium-browser || command -v chromium)
+log "Kiosk starting ($BROWSER)"
+while true; do
+  # Wait for the game (up to 90 seconds, then try anyway so the screen isn't left blank)
+  i=0
+  until wget -q -T 2 -O /dev/null "$URL" 2>/dev/null; do
+    i=$((i + 1)); [ $i -ge 90 ] && { log "The game isn't answering yet (see /var/log/buzz-quiz.log)"; break; }
+    sleep 1
+  done
+  log "Opening the projector"
+  # kiosk-session switches the screen to 1920 x 1080 first (if it offers it), then runs the browser
+  cage -s -- /etc/buzz-quiz/kiosk-session "$BROWSER" \
+    --ozone-platform=wayland --kiosk --no-first-run --no-default-browser-check --force-device-scale-factor=1 \
+    --noerrdialogs --disable-infobars --disable-session-crashed-bubble \
+    --autoplay-policy=no-user-gesture-required --password-store=basic \
+    --user-data-dir="$PROFILE" --disable-features=Translate,MediaRouter \
+    --disable-pinch --overscroll-history-navigation=0 --check-for-update-interval=31536000 \
+    "$URL" >> "$LOG" 2>&1
+  log "Projector closed (exit $?). Reopening."
+  sleep 2
+done

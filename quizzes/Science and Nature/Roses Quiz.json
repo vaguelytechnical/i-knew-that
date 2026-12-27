@@ -1,0 +1,228 @@
+{
+  "title": "Roses Quiz",
+  "description": "Written for I Knew That!",
+  "shuffleQuestions": false,
+  "shuffleAnswers": true,
+  "questions": [
+    {
+      "question": "The rose is the national flower of which part of the UK?",
+      "answers": [
+        "England",
+        "Wales",
+        "Scotland",
+        "Northern Ireland"
+      ],
+      "correct": "A",
+      "fact": "The rose has been England's emblem since the Wars of the Roses."
+    },
+    {
+      "question": "In the Wars of the Roses, which royal house had the white rose?",
+      "answers": [
+        "York",
+        "Lancaster",
+        "Tudor",
+        "Stuart"
+      ],
+      "correct": "A",
+      "fact": "The House of Lancaster had the red rose."
+    },
+    {
+      "question": "Which royal house joined the red and white roses into one emblem?",
+      "answers": [
+        "Tudor",
+        "Stuart",
+        "Windsor",
+        "Hanover"
+      ],
+      "correct": "A",
+      "fact": "Henry VII married Elizabeth of York, uniting the two houses."
+    },
+    {
+      "question": "Which England national team wears a red rose on its shirts?",
+      "answers": [
+        "Rugby union",
+        "Football",
+        "Cricket",
+        "Tennis"
+      ],
+      "correct": "A",
+      "fact": "England's footballers and cricketers wear the three lions instead."
+    },
+    {
+      "question": "What are the fruits of a rose called?",
+      "answers": [
+        "Hips",
+        "Haws",
+        "Sloes",
+        "Pips"
+      ],
+      "correct": "A",
+      "fact": "Haws are the fruits of the hawthorn, and sloes come from the blackthorn."
+    },
+    {
+      "question": "Rose hip syrup is especially rich in which vitamin?",
+      "answers": [
+        "Vitamin C",
+        "Vitamin A",
+        "Vitamin D",
+        "Vitamin B12"
+      ],
+      "correct": "A",
+      "fact": "During the Second World War, people in Britain picked rose hips to make vitamin C syrup for children."
+    },
+    {
+      "question": "Who wrote that 'a rose by any other name would smell as sweet'?",
+      "answers": [
+        "William Shakespeare",
+        "Robert Burns",
+        "John Keats",
+        "Lord Byron"
+      ],
+      "correct": "A",
+      "fact": "Juliet says it in Romeo and Juliet."
+    },
+    {
+      "question": "Which Scottish poet wrote 'O my Luve is like a red, red rose'?",
+      "answers": [
+        "Robert Burns",
+        "Walter Scott",
+        "Lord Byron",
+        "William Wordsworth"
+      ],
+      "correct": "A",
+      "fact": "Burns wrote it in 1794."
+    },
+    {
+      "question": "Botanists call the sharp points on rose stems 'prickles'. What do most people call them?",
+      "answers": [
+        "Thorns",
+        "Barbs",
+        "Needles",
+        "Burrs"
+      ],
+      "correct": "A",
+      "fact": "Prickles grow from the stem's outer layer, so they snap off easily."
+    },
+    {
+      "question": "What do red roses traditionally stand for?",
+      "answers": [
+        "Love",
+        "Friendship",
+        "Jealousy",
+        "Peace"
+      ],
+      "correct": "A",
+      "fact": "Red roses are the most popular flowers on Valentine's Day."
+    },
+    {
+      "question": "Which famous rose was given its name as the Second World War was ending?",
+      "answers": [
+        "Peace",
+        "Iceberg",
+        "Victory",
+        "Liberty"
+      ],
+      "correct": "A",
+      "fact": "Peace has creamy yellow flowers edged with pink."
+    },
+    {
+      "question": "What colour are the flowers of the famous rose 'Iceberg'?",
+      "answers": [
+        "White",
+        "Red",
+        "Yellow",
+        "Orange"
+      ],
+      "correct": "A",
+      "fact": "Iceberg is one of the best-known floribunda roses."
+    },
+    {
+      "question": "The breeder David Austin is famous for which type of roses?",
+      "answers": [
+        "English roses",
+        "Tea roses",
+        "Miniature roses",
+        "Wild roses"
+      ],
+      "correct": "A",
+      "fact": "His roses combine the look and scent of old roses with repeat flowering."
+    },
+    {
+      "question": "What is the Latin name of the wild dog rose?",
+      "answers": [
+        "Rosa canina",
+        "Rosa gallica",
+        "Rosa rugosa",
+        "Rosa damascena"
+      ],
+      "correct": "A",
+      "fact": "Canina means 'of dogs'. It was once thought to cure dog bites."
+    },
+    {
+      "question": "The Damask rose is named after which city?",
+      "answers": [
+        "Damascus",
+        "Baghdad",
+        "Cairo",
+        "Istanbul"
+      ],
+      "correct": "A",
+      "fact": "Damask roses are grown for their strong scent and for rose oil."
+    },
+    {
+      "question": "Which country's 'Rose Valley' is famous for producing rose oil?",
+      "answers": [
+        "Bulgaria",
+        "Greece",
+        "Hungary",
+        "Romania"
+      ],
+      "correct": "A",
+      "fact": "It takes thousands of rose petals to make a tiny amount of rose oil."
+    },
+    {
+      "question": "Black spot, a common problem on rose leaves, is caused by what?",
+      "answers": [
+        "A fungus",
+        "A virus",
+        "An insect",
+        "Frost"
+      ],
+      "correct": "A",
+      "fact": "Clearing fallen leaves helps stop it spreading."
+    },
+    {
+      "question": "Roses belong to the same plant family as which fruit?",
+      "answers": [
+        "Apple",
+        "Banana",
+        "Grape",
+        "Orange"
+      ],
+      "correct": "A",
+      "fact": "The rose family also includes pears, cherries and strawberries."
+    },
+    {
+      "question": "Rose water is a classic flavouring in which sweet?",
+      "answers": [
+        "Turkish delight",
+        "Fudge",
+        "Toffee",
+        "Marzipan"
+      ],
+      "correct": "A",
+      "fact": "Turkish delight is also called lokum."
+    },
+    {
+      "question": "In Beauty and the Beast, which flower is kept under a glass dome?",
+      "answers": [
+        "A rose",
+        "A lily",
+        "A tulip",
+        "A daisy"
+      ],
+      "correct": "A",
+      "fact": "The spell lasts until the rose's last petal falls."
+    }
+  ]
+}

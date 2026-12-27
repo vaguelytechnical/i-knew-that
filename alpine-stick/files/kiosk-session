@@ -1,0 +1,28 @@
+#!/bin/sh
+# I Knew That! stick: runs inside Cage just before the audience display opens (see /etc/buzz-quiz/kiosk).
+# The game is made for 1920 x 1080, but a projector or TV can ask for its own size instead (often 1280 x 800,
+# or 4K), which squashes things or cuts them off. So every screen that offers 1920 x 1080 is switched to it, at
+# the refresh rate nearest 60 Hz, before the browser opens. A screen that doesn't offer it keeps its own size.
+# What the screen offered, and what was chosen, goes in /tmp/buzz-screen.txt (also in the stick's report).
+LOG=/tmp/buzz-kiosk-log.txt
+SCREEN=/tmp/buzz-screen.txt
+log() { printf '%s  %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
+
+if command -v wlr-randr >/dev/null 2>&1; then
+  wlr-randr > "$SCREEN" 2>&1
+  # "OUTPUT REFRESH" for each screen with a 1920x1080 mode (wlr-randr lists "  1920x1080 px, 60.000000 Hz")
+  awk '/^[^ \t]/ { out = $1 }
+       /^[ \t]+1920x1080 px, [0-9.]+ Hz/ { r = $3 + 0; d = (r > 60 ? r - 60 : 60 - r)
+         if (!(out in best) || d < bestd[out]) { best[out] = $3; bestd[out] = d } }
+       END { for (o in best) print o, best[o] }' "$SCREEN" > /tmp/buzz-screen-pick.txt
+  while read -r OUT RATE; do
+    if wlr-randr --output "$OUT" --mode "1920x1080@${RATE}Hz" --scale 1 >> "$LOG" 2>&1; then
+      log "Screen $OUT: 1920x1080 at $RATE Hz"
+    else
+      log "Screen $OUT: couldn't switch to 1920x1080, so it keeps its own size"
+    fi
+  done < /tmp/buzz-screen-pick.txt
+  [ -s /tmp/buzz-screen-pick.txt ] || log "The screen doesn't offer 1920x1080, so it keeps its own size (see $SCREEN)"
+  { echo; echo "== After choosing"; wlr-randr; } >> "$SCREEN" 2>&1
+fi
+exec "$@"
