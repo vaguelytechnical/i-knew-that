@@ -92,6 +92,10 @@ graphics/
 *.apkovl.tar.gz
 *.zip
 
+# The virtual buzzers tool: only for this PC, never for GitHub
+virtual_buzzers*
+__pycache__/
+
 # Logs and Windows/Mac clutter
 *.log
 Thumbs.db
