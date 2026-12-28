@@ -1,3 +1,7 @@
+// Every set of buzzers keeps one of Node's four spare workers busy all the time, so with four or more sets there'd be none
+// left for reading files or for the fifth set. Ask for more. (On Windows this has to be set before Node starts, so
+// start-windows.bat does it too.)
+process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || '16';
 // After an update that needs new parts: fetch them first (see app/host/updates.js)
 const needs = require('path').join(__dirname, 'data', 'needs-install');
 if (require('fs').existsSync(needs)) {

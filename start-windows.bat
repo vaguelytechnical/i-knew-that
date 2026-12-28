@@ -16,5 +16,7 @@ exit /b
 echo Installing what the game needs, one moment...
 call npm install
 :run
+rem (room for five sets of buzzers: see server.js)
+set UV_THREADPOOL_SIZE=16
 rem (one line, so that an update can replace this file while the game is running)
 node server.js & pause & exit /b

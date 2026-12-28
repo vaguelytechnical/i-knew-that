@@ -1,6 +1,7 @@
 // Audience display: the final podium (revealed third, second, first with the announcer), and confetti for the winner
 // (raining all the time on the final scores).
 // ---------- final ----------
+function onPodium(list) { return Math.min(3, list.length && list[0].score > 0 ? list.filter(p => p.score > 0).length : list.length); }
 function renderFinal() {
   show('final'); builtQ = null;
   const sorted = standings().sort((a, b) => b.score - a.score);
@@ -9,11 +10,13 @@ function renderFinal() {
   // "First win!" / "3rd win" for a winner, from the results history (players, not teams)
   const winsOf = p => { const n = !S.teams && ranks[sorted.indexOf(p)] === 1 && p.score > 0 && S.finalWins ? S.finalWins[String(p.name).trim().toLowerCase()] : 0;
     return n ? `<div class="wins">${n === 1 ? 'First win!' : `${ord(n)} win`}</div>` : ''; };
-  const step = i => sorted[i] ? `<div class="step p${i + 1} ${POD.on && !POD.shown.has(i) ? 'wait' : ''} ${ranks[i] === 1 && sorted[i].score > 0 ? 'first' : ''} ${sorted[i].colour ? 'tc-' + sorted[i].colour : ''}"><div class="dome ${i === 0 ? 'lit' : ''}"></div><div class="block"><div class="place">${ord(ranks[i])}</div><div class="nm">${esc(sorted[i].name)}</div>${sorted[i].sub ? `<div class="mem">${esc(sorted[i].sub)}</div>` : ''}${winsOf(sorted[i])}<div class="sc">${sorted[i].score} pts</div></div></div>` : '';
+  // if anybody scored, the podium is only for people with points: everyone else is in the row underneath
+  const up = onPodium(sorted);
+  const step = i => i < up ? `<div class="step p${i + 1} ${POD.on && !POD.shown.has(i) ? 'wait' : ''} ${ranks[i] === 1 && sorted[i].score > 0 ? 'first' : ''} ${sorted[i].colour ? 'tc-' + sorted[i].colour : ''}"><div class="dome ${i === 0 ? 'lit' : ''}"></div><div class="block"><div class="place">${ord(ranks[i])}</div><div class="nm">${esc(sorted[i].name)}</div>${sorted[i].sub ? `<div class="mem">${esc(sorted[i].sub)}</div>` : ''}${winsOf(sorted[i])}<div class="sc">${sorted[i].score} pts</div></div></div>` : '';
   $('final').classList.toggle('many', sorted.length > 8);
   $('final').classList.toggle('nobeam', POD.on && !POD.shown.has(0));   // the spotlight waits for the winner
   $('stand').innerHTML = step(1) + step(0) + step(2);
-  $('rest').innerHTML = sorted.slice(3).map((p, j) => `<span class="pill">${ord(ranks[j + 3])}  ${esc(p.name)}  ${p.score} pts</span>`).join('');
+  $('rest').innerHTML = sorted.slice(up).map((p, j) => `<span class="pill">${ord(ranks[j + up])}  ${esc(p.name)}  ${p.score} pts</span>`).join('');
 }
 
 // ---------- the reveal ----------
@@ -36,7 +39,7 @@ async function podiumStart(prev) {
     return;
   }
   const reveal = who => { who.forEach(i => POD.shown.add(i)); document.querySelectorAll('#stand .step').forEach(el => { if (who.some(i => el.classList.contains('p' + (i + 1)))) el.classList.remove('wait'); }); };
-  const count = r => ranks.filter(x => x === r).length, seen = r => [0, 1, 2].filter(i => ranks[i] === r);
+  const count = r => ranks.filter(x => x === r).length, seen = r => [0, 1, 2].slice(0, onPodium(list)).filter(i => ranks[i] === r);
   ANN.hold = true;
   await announce('final', 600);
   for (const [r, word] of [[3, 'third'], [2, 'second']]) {

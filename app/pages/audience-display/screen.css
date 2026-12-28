@@ -377,7 +377,9 @@ html.nocursor, html.nocursor * { cursor:none !important; }
 .podium.buzzing .base { box-shadow: inset 0 .3vh 0 rgba(255,255,255,.18), 0 .8vh 0 #170850, 0 0 0 .5vh #fff, 0 0 4vh rgba(255,42,42,.7); }
 .podium { transition: transform .2s; }
 .plate.win { transform:scale(1.025); }
-.plate.win::before { box-shadow:0 0 0 .6vh #fff, 0 0 6vh var(--c); }
+.plate.win::before { box-shadow:0 0 6vh var(--c); }
+/* the white line goes round the outside of the whole bar, its shaded bottom edge (.7vh) included, so none of it is under the picture */
+.plate.win::after { content:''; position:absolute; inset:-.6vh -.6vh -1.3vh; border:.6vh solid #fff; border-radius:7vh; pointer-events:none; }
 .plate.blue   { --c:var(--blue);   --plate:var(--g-answer-blue);   --btn:var(--g-button-blue); }
 .plate.orange { --c:var(--orange); --plate:var(--g-answer-orange); --btn:var(--g-button-orange); }
 .plate.green  { --c:var(--green);  --plate:var(--g-answer-green);  --btn:var(--g-button-green); }

@@ -6,6 +6,8 @@
 
 Everybody says "I knew that!" *after* the answer comes up. Now they've got to prove it.
 
+**⬇ [Download the game](https://github.com/VaguelyTechnical/i-knew-that/releases/latest/download/I-Knew-That.zip)** (free)
+
 **▶ [Watch it in action on YouTube](https://www.youtube.com/watch?v=WXTbD9EBihM)** (2 minutes, with real buzzers)
 
 | | |
@@ -30,7 +32,7 @@ Everybody says "I knew that!" *after* the answer comes up. Now they've got to pr
 
 ## Get it going
 1. Install **Node.js** (the LTS one) from [nodejs.org](https://nodejs.org).
-2. On this page press **Code**, then **Download ZIP**, and unzip it.
+2. **[Download the game](https://github.com/VaguelyTechnical/i-knew-that/releases/latest/download/I-Knew-That.zip)** and unzip it.
 3. Open the folder and double-click **`start-windows.bat`**. The first time, it downloads a few small parts, so it needs the internet. (Mac or Linux: run `npm install`, then `npm start`.)
 4. The audience screen opens in your browser. Drag it to the TV and **click it once** for full screen and sound.
 5. On a tablet or phone on the same Wi-Fi, type the address shown in the bottom corner of the audience screen. That's the **control panel**.

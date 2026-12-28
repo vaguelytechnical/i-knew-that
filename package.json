@@ -1,6 +1,6 @@
 {
   "name": "buzz-quiz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A quiz game for PS2/PS3 Buzz! buzzers and phones: audience display, host panel and phone buzzers, in the browser",
   "license": "PolyForm-Noncommercial-1.0.0",
