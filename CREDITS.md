@@ -46,6 +46,7 @@ or were made for I Knew That!, so none of them needs a credit. Where each one ca
 |---|---|
 | `effects/right.mp3` | Bell by AlaskaRobotics, [freesound.org/people/AlaskaRobotics/sounds/221515](https://freesound.org/people/AlaskaRobotics/sounds/221515/) (via Sonic Pi) |
 | `effects/wrong.mp3`, `effects/tick.opus`, `effects/explode.mp3` | Made for I Knew That! |
+| The Vaguely Technical sound (`app/pages/audience-display/studio.opus`) | Made for I Knew That! |
 | `buzzers/Burp` | anas76, [freesound.org/people/anas76/sounds/222022](https://freesound.org/people/anas76/sounds/222022/) (via Sonic Pi) |
 | `buzzers/Car horn` | Bart Massey, [github.com/pdx-cs-sound/wavs](https://github.com/pdx-cs-sound/wavs) |
 | `buzzers/Cash register` | Zott820, [freesound.org/people/Zott820/sounds/209578](https://freesound.org/people/Zott820/sounds/209578/) (via Sonic Pi) |

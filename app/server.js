@@ -100,7 +100,7 @@ function sendFile(req, res, file, type, cache = 'no-cache') {
 // ---- static files ----
 // Each page has its own folder in app/pages: /host is pages/host/index.html, and its style and scripts are /host/<file>
 const PAGE_FOLDERS = { '/screen': 'audience-display', '/host': 'host', '/pad': 'phone' };
-const ASSET_TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', png: 'image/png' };
+const ASSET_TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', png: 'image/png', opus: 'audio/ogg' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   // Only the host can use the quiz builder, install updates and read the results (the quizzes have the answers in them)
@@ -131,7 +131,7 @@ const server = http.createServer((req, res) => {
   }
   const font = url.pathname.match(/^\/fonts\/([\w-]+\.woff2)$/);
   if (font) return sendFile(req, res, path.join(PAGES, 'fonts', font[1]), 'font/woff2', 'max-age=86400');
-  const asset = url.pathname.match(/^\/(host|screen|pad)\/([\w-]+)\.(css|js|png)$/);
+  const asset = url.pathname.match(/^\/(host|screen|pad)\/([\w-]+)\.(css|js|png|opus)$/);
   if (asset) return sendFile(req, res, path.join(PAGES, PAGE_FOLDERS['/' + asset[1]], `${asset[2]}.${asset[3]}`), ASSET_TYPES[asset[3]]);
   // "/" opens the audience display on the PC itself, and the host panel on any other device
   const page = url.pathname === '/' ? (isLocal(req.socket.remoteAddress) ? '/screen' : '/host') : url.pathname;

@@ -63,13 +63,27 @@ function curtainsShut() {
 }
 const IDLE = { ambient: .022, spots: .27, speed: .35, sign: .1 };   // waiting: slow, very dim, the neon sign almost lost in the dark
 // The studio's name, in the dark before the music: "vaguely" fades in, "technical." lights up a letter at a time, and
-// it fades away. STUDIO_CUT: how much of the picture (%) is still hidden after each letter.
+// it fades away. STUDIO_CUT: how much of the picture (%) is still hidden after each letter. studio.opus is the sound that
+// goes with it: a note for each letter, so its timings have to match STUDIO.
 const STUDIO_CUT = [53, 47.3, 40.6, 34, 27.6, 20.8, 18.2, 11.8, 5, 2.2, 0], STUDIO = { name: .7, letters: 1, each: .09, out: 3.3, end: 4.2 };
+const STUDIO_LEVEL = .42, studioFile = fetch('/screen/studio.opus').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+let studioBuf = null;
+async function studioSound() {                                    // starts the sound, and returns a way to stop it
+  const quiet = () => {};
+  if (!ac || ac.state !== 'running') return quiet;
+  try {
+    if (!studioBuf) { const raw = await studioFile; if (!raw) return quiet; studioBuf = await ac.decodeAudioData(raw.slice(0)); }
+    const src = ac.createBufferSource(), g = ac.createGain();
+    g.gain.value = STUDIO_LEVEL; src.buffer = studioBuf; src.connect(g).connect(M.loaded ? M.master : ac.destination); src.start();
+    return () => { try { ramp(g, 0, .25); src.stop(ac.currentTime + .3); } catch (e) {} };
+  } catch (e) { return quiet; }
+}
 async function studioName(still) {
+  const hush = await studioSound();
   const box = $('introStudio'), letters = !(S && S.settings.themeFx === false), t0 = performance.now();   // ("Moving extras" off: it just fades)
   await new Promise(done => (function frame() {
     const t = (performance.now() - t0) / 1000, n = letters ? Math.floor((t - STUDIO.letters) / STUDIO.each) + 1 : 10;
-    if (!still() || t >= STUDIO.end) { box.style.opacity = '0'; return done(); }
+    if (!still() || t >= STUDIO.end) { if (!still()) hush(); box.style.opacity = '0'; return done(); }
     box.style.setProperty('--hide', STUDIO_CUT[Math.min(10, Math.max(0, n))] + '%');
     box.style.opacity = (smooth(t / STUDIO.name) * (1 - smooth((t - STUDIO.out) / .6))).toFixed(3);
     requestAnimationFrame(frame);
