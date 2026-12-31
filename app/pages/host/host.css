@@ -147,6 +147,20 @@
   #gate .gnote { background:#fff8c4; border:1px solid #c9b800; padding:8px 10px; margin:0 0 10px; font-size:15px; }
   #gate .gnote:empty { display:none; }
   #gLockText { font-size:15px; }
+  .shareText { font-size:14px; color:#444; line-height:1.4; margin-top:8px; } .shareText p { margin:0 0 6px; } .shareText ul { margin:0; padding-left:20px; } .shareText li { margin-bottom:3px; }
+  /* hello, the first time the panel's opened */
+  #hello { position:fixed; top:0; right:0; bottom:0; left:0; z-index:45; background:#dfe8f7; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:16px 14px; }
+  #hello .hbox { max-width:560px; margin:0 auto; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 10px 34px rgba(20,40,80,.22); outline:none; }
+  #hello .htop { background:#26060b url(/host/curtains.jpg) center top no-repeat; background-size:cover; text-align:center; padding:18px 14px 14px; line-height:0; }
+  #hello .htop img { width:auto; height:132px; max-width:100%; }
+  #hello .hstripe { display:-webkit-flex; display:flex; height:6px; } #hello .hstripe i { -webkit-flex:1 1 0px; flex:1 1 0px; }
+  #hello .b1 { background:#1e88e5; } #hello .b2 { background:#fb8c00; } #hello .b3 { background:#43a047; } #hello .b4 { background:#fdd835; }
+  #hello .hin { padding:20px 26px 14px; } #hello h2 { font-size:30px; line-height:1.15; margin:0 0 6px; } #hello p { font-size:17px; line-height:1.45; margin:0 0 10px; }
+  #hello .hsign { display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; margin:14px 0 18px; font-size:16px; } #hello .hsign img { -webkit-flex:none; flex:none; width:auto; height:46px; border-radius:6px; margin-right:12px; } #hello .hsign b { font-size:18px; }
+  #hello .hask { background:#eef4ff; border-radius:12px; padding:16px 18px 12px; } #hello h3 { font-size:17px; margin:0 0 6px; } #hello .hask p { font-size:15.5px; margin:0; }
+  #hello .hpick { display:-webkit-flex; display:flex; margin:14px 0 0 -12px; } #hello .hpick button { -webkit-flex:1 1 0px; flex:1 1 0px; margin-left:12px; min-height:52px; font-size:18px; background:#1565c0; border-color:#0d47a1; color:#fff; border-radius:10px; }
+  #hello .hsmall, #hello .hver { font-size:14px; color:#555; text-align:center; margin-top:8px; } #hello .hver { margin-top:12px; }
+  @media (max-width:560px) { #hello { padding:10px; } #hello .htop { padding:12px; } #hello .htop img { height:92px; } #hello .hin { padding:16px 16px 12px; } #hello h2 { font-size:26px; } #hello p { font-size:16px; } #hello .hask { padding:14px 14px 10px; } }
   #askShade { display:none; position:fixed; top:0; right:0; bottom:0; left:0; background:rgba(0,0,0,.4); z-index:50; }
   #askBox { display:none; position:fixed; left:50%; top:18%; width:460px; max-width:94%; -webkit-transform:translateX(-50%); transform:translateX(-50%); z-index:51; border-top:5px solid #ef6c00; box-shadow:0 8px 24px rgba(0,0,0,.3); padding:16px; }
   #askBox.open, #askShade.open { display:block; }

@@ -387,6 +387,15 @@
           <div id="aboutBy"><img src="/host/studio.png" alt="Vaguely Technical" width="384" height="200"><div><b>I Knew That!&trade;</b> The Big Buzzer Quiz<br>&copy; 2026 Vaguely Technical</div></div>
           <div class="note" id="aboutCredits" style="margin:0"></div>
         </div>
+          <div class="box pane pane-howto">
+          <h2>Help make it better</h2>
+          <div class="opt"><label>Share when I play</label><div class="seg" id="shareSeg"><button onclick="act('share',{on:true})">On</button><button onclick="act('share',{on:false})">Off</button></div></div>
+          <div class="shareText">
+            <p>This lets me (Reece, at Vaguely Technical) know when the game&rsquo;s started and a quiz is finished, which version it is, and which country you&rsquo;re in. No names, scores or questions, and nothing that says who you are.</p>
+            <p><b>What I&rsquo;ll use it for:</b></p>
+            <ul><li>Writing new quizzes to come with the game</li><li>Making quizzes that suit the countries people play in</li><li>Seeing which days are most popular for a quiz, so I know what to work on next</li></ul>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -473,6 +482,26 @@
   <div id="askText"></div>
   <div class="row" style="margin-top:12px"><button class="go" onclick="answerAsk(true)">Hand over</button><button onclick="answerAsk(false)">Keep control</button></div>
 </div>
+<!-- hello, the first time the control panel's opened, and one question (see welcome.js) -->
+<div id="hello" class="hidden" role="dialog" aria-modal="true" aria-labelledby="helloHead">
+  <div class="hbox" tabindex="-1" id="helloBox">
+    <div class="htop"><img src="/host/logo.png" alt="I Knew That! The Big Buzzer Quiz" width="540" height="240"></div>
+    <div class="hstripe"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+    <div class="hin">
+      <h2 id="helloHead">Welcome!</h2>
+      <p><span id="helloThanks"></span> It started as something to play with my family at Christmas, and it means a lot that you&rsquo;re playing it with yours.</p>
+      <p>I hope it brings you plenty of laughs, and a few arguments about who buzzed first.</p>
+      <div class="hsign"><img src="/host/studio.png" alt="" width="384" height="200"><div><b>Reece</b><br>Vaguely Technical</div></div>
+      <div class="hask">
+        <h3>Before you start, can you help make it better?</h3>
+        <p>The game can share when you start it and finish a quiz, and which country you&rsquo;re in. No names, scores or questions.</p>
+        <div class="hpick"><button onclick="answerHello(true)">Yes, happy to</button><button onclick="answerHello(false)">No thanks</button></div>
+        <div class="hsmall">You can change this in Settings.</div>
+      </div>
+      <div class="hver" id="helloVersion"></div>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <!-- the Wi-Fi has dropped out: everything goes dark, and nothing can be pressed, until it's back -->
@@ -491,6 +520,7 @@
 <script src="/host/settings.js"></script>
 <script src="/host/this-unit.js"></script>
 <script src="/host/updates.js"></script>
+<script src="/host/welcome.js"></script>
 <script src="/host/page.js"></script>
 <script src="/host/set-up.js"></script>
 <script src="/host/questions.js"></script>

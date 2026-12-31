@@ -264,7 +264,7 @@ function startConnection() {
       return goTo('quiz');
     }
     if (T && T.on) return; // no shortcuts during the buzzer test
-    var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || ['builder', 'results', 'settings'].includes(view) || gateOn || $('askBox').classList.contains('open');
+    var typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || ['builder', 'results', 'settings'].includes(view) || gateOn || helloOn || $('askBox').classList.contains('open');
     if ((key === ' ' || key === 'Enter') && !typing && tag !== 'BUTTON') {
       e.preventDefault();
       main();

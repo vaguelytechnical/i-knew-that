@@ -1,6 +1,6 @@
 // New versions. The game asks GitHub which version of I Knew That! is the newest (when it starts, then twice a day). If
 // it's newer than this one, the host panel says so, and Settings > About has an "Update now" button. Nothing is ever
-// installed without that button, and nothing about you or your quizzes is sent anywhere.
+// installed without that button, and nothing about you or your quizzes is sent. (sharing.js is separate, and asks first.)
 // Installing: the release is downloaded, checked, and copied over the game folder. Your own things stay as they are:
 // data and node_modules are never touched, and in quizzes, players, sounds and themes only files that are still exactly
 // as they came with the game are replaced (app/shipped.json lists those). Then the game starts again by itself. If the

@@ -28,6 +28,7 @@ function render() {
   $('curtainBtn').style.display = S.curtain && S.curtain.open ? 'none' : 'inline-block';
   soundWarning();
   renderUpdate();
+  renderHello();
   // the curtains are closed on the audience display: the buzzers do nothing until the show starts, and nothing can be
   // started. Players and presets, Results and Settings still work.
   var closed = !(S.curtain && S.curtain.open),

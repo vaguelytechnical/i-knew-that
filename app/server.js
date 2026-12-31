@@ -18,6 +18,7 @@ const themes = require('./sound-and-looks/themes');
 const hostLock = require('./host/pin');
 const results = require('./host/results');
 const updates = require('./host/updates');
+const sharing = require('./host/sharing');
 const { PAGES, DATA } = require('./paths');
 const VERSION = (() => { try { return require('../package.json').version; } catch (e) { return ''; } })();
 appliance.onChange = () => broadcast();                  // the Wi-Fi status on the audience display
@@ -100,7 +101,7 @@ function sendFile(req, res, file, type, cache = 'no-cache') {
 // ---- static files ----
 // Each page has its own folder in app/pages: /host is pages/host/index.html, and its style and scripts are /host/<file>
 const PAGE_FOLDERS = { '/screen': 'audience-display', '/host': 'host', '/pad': 'phone' };
-const ASSET_TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', png: 'image/png', opus: 'audio/ogg' };
+const ASSET_TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', png: 'image/png', jpg: 'image/jpeg', opus: 'audio/ogg' };
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   // Only the host can use the quiz builder, install updates and read the results (the quizzes have the answers in them)
@@ -131,7 +132,7 @@ const server = http.createServer((req, res) => {
   }
   const font = url.pathname.match(/^\/fonts\/([\w-]+\.woff2)$/);
   if (font) return sendFile(req, res, path.join(PAGES, 'fonts', font[1]), 'font/woff2', 'max-age=86400');
-  const asset = url.pathname.match(/^\/(host|screen|pad)\/([\w-]+)\.(css|js|png|opus)$/);
+  const asset = url.pathname.match(/^\/(host|screen|pad)\/([\w-]+)\.(css|js|png|jpg|opus)$/);
   if (asset) return sendFile(req, res, path.join(PAGES, PAGE_FOLDERS['/' + asset[1]], `${asset[2]}.${asset[3]}`), ASSET_TYPES[asset[3]]);
   // "/" opens the audience display on the PC itself, and the host panel on any other device
   const page = url.pathname === '/' ? (isLocal(req.socket.remoteAddress) ? '/screen' : '/host') : url.pathname;
@@ -208,6 +209,8 @@ wss.on('connection', (ws, req) => {
       if (!quizOver()) return send(ws, { t: 'msg', text: 'Finish the quiz first, then update.', warn: true });
       return updates.install();
     }
+    // The welcome page, and Settings > About: may the game say when it's started and a quiz is finished?
+    if (m.t === 'action' && ws.role === 'host' && m.a === 'share') { sharing.answer(!!(m.arg || {}).on); return broadcast(); }
     // The curtains: "Start the show" raises them (the opening), "Close the curtains" fades to black and closes them
     if (m.t === 'action' && (ws.role === 'host' || ws.role === 'driver') && (m.a === 'curtainUp' || m.a === 'curtainDown')) {
       const open = m.a === 'curtainUp';
@@ -402,6 +405,7 @@ let finalWins = null;                                         // "3rd win!" on t
 game.on('finished', r => {
   const saved = results.add(r);
   finalWins = results.winsFor(saved);
+  if (!r.ended) sharing.finished();                          // only if the host said yes, and only that a quiz was finished
   console.log(`  Result saved: ${r.quiz}${r.winners.length ? `, won by ${r.winners.join(' and ')}` : ''}`);
   if (hostHere()) send(control.ws, { t: 'results', list: results.list() });
 });
@@ -478,6 +482,7 @@ function sendState(ws, frame = {}) {
     s.buzzTest = testView();
     s.presets = presets.list();
     s.update = updates.view();
+    s.sharing = sharing.view();
     s.hostControl = { name: control.name, pinSet: hostLock.hasPin(), local: !!ws.local,
       waiting: [...wss.clients].filter(c => c.role === 'waiting' && c.readyState === 1).map(c => ({ device: c.device, name: c.devName })) };
     s.resultsCount = results.list().length;
@@ -667,6 +672,7 @@ function sendPadState(ws, frame = {}) {
 server.listen(PORT, async () => {
   soundInfo(); // load the buzzer sound list
   updates.begin({ ready: quizOver, restart: restartGame, changed: () => broadcast(), stick: appliance.ON });
+  sharing.started();
   console.log(`\n  I KNEW THAT! ${VERSION}`);
   console.log(`  Audience display: http://localhost:${PORT}/screen`);
   console.log(`  Host (tablet)    : type ${HOST_ADDR} into the tablet's browser`);

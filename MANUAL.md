@@ -295,6 +295,13 @@ When the PC is on the internet, the game asks GitHub which version is the newest
 - **By hand:** download the new version, extract it over your game folder and start it. (This replaces any files that came with the game, even ones you've changed.)
 - On the quiz stick it works the same way if the PC has a network cable to the internet. Without one, use **Settings > This unit > Install a zip file**.
 
+## Sharing when you play
+The first time the host panel is opened, it asks if the game can share when it's played. It's up to you, and the game works the same either way.
+- If you say yes, it tells Vaguely Technical when the game's started and when a quiz is finished (not one that's ended early), and which version it is. The website notes which country it came from, and doesn't keep your internet address.
+- It's used for writing new quizzes to come with the game, making quizzes that suit the countries people play in, and seeing which days are most popular for a quiz.
+- It never sends names, scores, questions, pictures or your PIN, or anything to tell one PC from another.
+- Change your mind in **Settings > About > Help make it better**.
+
 ## Troubleshooting
 - **"No buzzers detected":** unplug the dongle and plug it back in. The game re-checks every 3 seconds. Wireless sets need pairing first: plug in the dongle and hold each handset's switch up until its blue light comes on.
 - **Players opening the host panel:** they need the host PIN (see Host PIN), and even then only one phone or tablet controls the quiz at a time.
@@ -312,7 +319,7 @@ Everything is in `app`, a folder for each part:
 | `app/game/modes` | One file per game mode: `classic.js`, `buzz-if-you-know.js`, `fastest-finger.js`, `pass-the-bomb.js`. |
 | `app/game/mini-games` | One file per mini game: `ten-seconds.js`, `reaction-race.js`, `button-mash.js`, `colour-memory.js`, and `mini-games.js` for the parts they share (rounds, results, places). |
 | `app/questions` | Online questions, your quiz files (and the quiz builder's saving and uploads), and the built-in children's questions (`built-in`). |
-| `app/host` | The host PIN and one host at a time (`pin.js`), the results history, and player presets. |
+| `app/host` | The host PIN and one host at a time (`pin.js`), the results history, player presets, new versions, and sharing when you play (`sharing.js`). |
 | `app/sound-and-looks` | Sounds and music, and themes. |
 | `app/buzzers` | The USB buzzer driver. |
 | `app/box` | The quiz stick: Wi-Fi, updates, restart and shut down, the screen and sound. |

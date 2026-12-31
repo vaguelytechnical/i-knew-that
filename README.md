@@ -40,6 +40,16 @@ Everybody says "I knew that!" *after* the answer comes up. Now they've got to pr
 
 Five quizzes come with it. Everything else is in the **[manual](MANUAL.md)**: game modes, making quizzes, phones, sounds, themes, and a USB stick that turns a small PC into a quiz box.
 
+## What it shares
+The first time you open the control panel, it asks if you're happy to share when you play. **Nothing's sent unless you press Yes.** If you do, it tells me:
+- that the game's been started, or a quiz has been finished
+- which version it is
+- which country it came from
+
+I'll use it for writing new quizzes to come with the game, making quizzes that suit the countries people play in, and seeing which days are most popular for a quiz, so I know what to work on next.
+
+That's all. It never sends names, scores, questions, your PIN, or anything that says who you are, and I don't keep your internet address. Turn it on or off whenever you like in **Settings > About**. The code's in [`app/host/sharing.js`](app/host/sharing.js).
+
 ## Who made it
 Designed by **[Vaguely Technical](https://github.com/VaguelyTechnical)**. The code was written with AI (Claude). The announcer's voice (ElevenLabs) and the lobby music (Suno) are AI too.
 
